@@ -1,0 +1,10 @@
+# CMake
+/cmake-build-*/
+/build/
+/CMakeUserPresets.json
+
+# CLion
+/.idea/
+
+# macOS
+.DS_Store
