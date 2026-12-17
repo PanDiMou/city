@@ -6,12 +6,12 @@
 namespace engine {
     Window::Window() = default;
 
-    void Window::show() {
+    bool Window::show() {
         SDL_Window* window = SDL_CreateWindow("City", 1280, 720, 0);
 
         if (window == nullptr) {
-            std::cerr << "SDL_CreateWindow error: " << SDL_GetError() << std::endl;
-            return;
+            std::cerr << "SDL_CreateWindow error: " << SDL_GetError() << '\n';
+            return false;
         }
 
         bool running = true;
@@ -20,15 +20,17 @@ namespace engine {
             SDL_Event event;
 
             if (!SDL_WaitEvent(&event)) {
-                std::cerr << "SDL_WaitEvent error: " << SDL_GetError() << std::endl;
-                break;
+                std::cerr << "SDL_WaitEvent error: " << SDL_GetError() << '\n';
+                SDL_DestroyWindow(window);
+                return false;
             }
 
-            if (event.type == SDL_EVENT_QUIT ||event.type == SDL_EVENT_WINDOW_CLOSE_REQUESTED) {
+            if (event.type == SDL_EVENT_QUIT || event.type == SDL_EVENT_WINDOW_CLOSE_REQUESTED) {
                 running = false;
             }
         }
 
         SDL_DestroyWindow(window);
+        return true;
     }
 }

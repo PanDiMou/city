@@ -4,7 +4,7 @@
 namespace engine {
     class Engine {
         public:
-            void run();
+            bool run();
     };
 }
 

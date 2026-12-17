@@ -5,7 +5,7 @@ namespace engine {
     class Window {
         public:
             Window();
-            void show();
+            bool show();
     };
 }
 
