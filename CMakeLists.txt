@@ -21,6 +21,8 @@ add_library(Engine STATIC
         engine/include/Engine/Engine.hpp
         engine/include/Engine/Window.hpp
         engine/src/Window.cpp
+        engine/src/platform/sdl/SdlContext.hpp
+        engine/src/platform/sdl/SdlContext.cpp
 )
 target_include_directories(Engine PUBLIC engine/include)
 
@@ -28,3 +30,24 @@ target_link_libraries(Engine PRIVATE SDL3::SDL3)
 
 add_executable(City game/main.cpp)
 target_link_libraries(City PRIVATE Engine)
+
+foreach(target IN ITEMS Engine City)
+    if(MSVC)
+        target_compile_options(${target} PRIVATE /W4)
+    else()
+        target_compile_options(${target} PRIVATE
+                -Wall
+                -Wextra
+                -Wpedantic
+        )
+
+        target_compile_options(${target} PRIVATE
+                $<$<CONFIG:Debug>:-fsanitize=address>
+                $<$<CONFIG:Debug>:-fno-omit-frame-pointer>
+        )
+
+        target_link_options(${target} PRIVATE
+                $<$<CONFIG:Debug>:-fsanitize=address>
+        )
+    endif()
+endforeach()

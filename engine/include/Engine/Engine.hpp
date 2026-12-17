@@ -3,9 +3,9 @@
 
 namespace engine {
     class Engine {
-        public:
-            bool run();
+    public:
+        [[nodiscard]] bool run();
     };
 }
 
-#endif //CITY_ENGINE_HPP
+#endif
