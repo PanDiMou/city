@@ -5,8 +5,8 @@
 
 namespace engine {
     struct WindowSize {
-        int width;
-        int height;
+        int width{};
+        int height{};
     };
 
     enum class WindowEvent {
@@ -14,6 +14,7 @@ namespace engine {
         CloseRequested
     };
 
+    // Create, use and destroy on the main thread, while the platform context is alive.
     class Window {
     public:
         // title must be a non-null, null-terminated string; dimensions must be positive.

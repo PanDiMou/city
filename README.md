@@ -3,34 +3,31 @@
 </p>
 
 <p align="center">
-  <strong>An open-source open-world game built in C++ with a custom engine.</strong><br>
-  Coastal streets. Neon nights. A world built one system at a time.
+  <strong>An open-source C++20 application with a custom engine library.</strong><br>
+  An SDL3 window, explicit resource ownership and a focused event loop.
 </p>
 
 <p align="center">
   <a href="#-welcome-to-city">Welcome to City</a> ·
   <a href="#-architecture">Architecture</a> ·
-  <a href="#-start-your-engine">Start your engine</a> ·
-  <a href="#-the-road-ahead">The road ahead</a>
+  <a href="#-start-your-engine">Start your engine</a>
 </p>
 
 ---
 
 ## 🌴 Welcome to City
 
-**City** is the game. **Engine** is the technology behind it.
+**City** is the application. **Engine** is its C++20 static library.
 
-Inspired by the freedom and atmosphere of urban sandbox games, City aims for a playable coastal world: streets to drive, pedestrians to bring it to life and neighborhoods that stream as you move. The engine is developed without Unity or Unreal, using focused libraries where they help keep the project manageable.
+The application initializes SDL3, opens a 1280 × 720 window titled **City** and waits for events. Closing the window ends the application. Startup and event errors are reported to the console and result in a failure exit status.
 
-The project grows one working feature at a time, with an emphasis on readable C++20, explicit ownership and measured performance.
-
-> 🚧 **Early development:** the application currently opens a window, waits for events and exits cleanly. Gameplay and a custom renderer are not implemented yet. The banner is AI-generated concept artwork, not a gameplay screenshot.
+> 🖼️ The banner is AI-generated concept artwork. The running application displays a window; it does not render the scene shown above.
 
 <table>
 <tr>
-<td width="33%" align="center"><strong>🌴 THE WORLD</strong><br><sub>Coastal neighborhoods, traffic and city life.<br>The long-term vision.</sub></td>
-<td width="33%" align="center"><strong>⚙️ THE ENGINE</strong><br><sub>C++20, explicit ownership and focused systems.<br>The foundation being built today.</sub></td>
-<td width="33%" align="center"><strong>🔓 THE SOURCE</strong><br><sub>Open development, readable code and documented decisions.<br>Follow the build from the beginning.</sub></td>
+<td width="33%" align="center"><strong>🪟 WINDOW</strong><br><sub>SDL3 window creation<br>and close-event handling.</sub></td>
+<td width="33%" align="center"><strong>🛡️ OWNERSHIP</strong><br><sub>RAII-managed resources<br>and automatic cleanup.</sub></td>
+<td width="33%" align="center"><strong>🔍 DIAGNOSTICS</strong><br><sub>Compiler warnings<br>and Debug AddressSanitizer.</sub></td>
 </tr>
 </table>
 
@@ -60,6 +57,8 @@ flowchart TD
 ```
 
 **Ownership follows lifetime.** SDL is initialized before the window is created. The window is destroyed before SDL shuts down, including when an exception interrupts execution.
+
+**Thread and lifetime contract.** Call `Engine::run()` on the main thread. Window creation, event handling and destruction stay on that thread. The internal `SdlContext` is the application's single active SDL context and must outlive every SDL resource. These are usage requirements; the code does not enforce thread identity or context uniqueness at runtime.
 
 **Implementation details stay private.** SDL types do not appear in the public engine headers. `SdlContext` lives under `src/`, while `Window::Impl` and its resource deleter stay in `Window.cpp`.
 
@@ -120,32 +119,16 @@ cmake --build build/release --target City
 
 > 🔍 Debug enables AddressSanitizer on the current Clang setup. It helps detect invalid memory accesses; it does not prove that the program is free of memory errors. Use Release for performance measurements.
 
-## 🛠️ Engineering principles
+## 🛠️ Code conventions
 
-- **Own resources explicitly.** Use RAII and `std::unique_ptr` for automatic cleanup.
-- **Express intent.** Prefer `const`, use `constexpr` for compile-time constants and mark important results `[[nodiscard]]`.
-- **Keep interfaces focused.** Separate platform details from the public API; introduce abstractions when there is a concrete need.
-- **Make failures visible.** Validate inputs, preserve error information and return a failure status when startup fails.
-- **Measure before optimizing.** Performance is an engineering goal, not an unverified claim.
-
-## 🛣️ The road ahead
-
-A direction for the project, rather than a release schedule:
-
-- [x] Separate the game executable from the engine library
-- [x] Open a window and handle its closure
-- [x] Manage SDL and window lifetimes with RAII
-- [x] Validate window arguments and propagate errors
-- [x] Enable compiler warnings and Debug memory diagnostics
-- [ ] Add a native Metal renderer and draw the first triangle
-- [ ] Introduce a camera, meshes and a basic asset pipeline
-- [ ] Add lighting and materials
-- [ ] Build a small playable urban environment
-- [ ] Explore asynchronous world streaming and simulation
+- **RAII:** `SdlContext` owns SDL initialization; `Window` owns its implementation and native window through `std::unique_ptr`.
+- **Explicit ownership:** neither `Window` nor `SdlContext` can be copied or moved.
+- **C++20:** compile-time window settings use `constexpr` and designated initialization; important return values use `[[nodiscard]]`.
+- **Error handling:** null titles and non-positive dimensions throw `std::invalid_argument`; SDL failures throw `std::runtime_error`. `Engine::run()` catches standard exceptions and reports failure to `main()`.
 
 ## 🤝 Contributing
 
-The project is evolving quickly. For substantial changes, open an issue first to discuss the scope. Keep contributions focused and include build or runtime verification where relevant.
+Keep contributions focused and include build or runtime verification where relevant.
 
 ---
 
