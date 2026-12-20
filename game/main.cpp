@@ -1,9 +1,14 @@
+#include <engine/engine.hpp>
+
 #include <cstdlib>
-#include <Engine/Engine.hpp>
 
 int main() {
-    if (engine::Engine engine{}; engine.run()) {
-        return EXIT_SUCCESS;
-    }
-    return EXIT_FAILURE;
+    constexpr engine::engine_config engine_config {
+        .title = "City",
+        .width = 1280,
+        .height = 720
+    };
+
+    // Le moteur signale le succès par true, le système par un code de sortie nul.
+    return engine::run(engine_config) ? EXIT_SUCCESS : EXIT_FAILURE;
 }
