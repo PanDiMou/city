@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/city-banner.png" alt="City — from the streets to the source" width="100%">
+  <img src="docs/assets/city_banner.png" alt="City — from the streets to the source" width="100%">
 </p>
 
 <p align="center">
