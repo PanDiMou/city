@@ -1,138 +1,178 @@
+<a name="city"></a>
+
 <p align="center">
-  <img src="docs/assets/city_banner.png" alt="City — from the streets to the source" width="100%">
+  <img src="docs/assets/city_banner.png" alt="City — Du bitume au code source" width="100%">
 </p>
 
 <p align="center">
-  <strong>An open-source C++20 application with a custom engine library.</strong><br>
-  An SDL3 window, explicit resource ownership and a focused event loop.
+  <strong>🌴　City · Une application libre en C++20 avec son propre moteur　🌴</strong>
 </p>
 
 <p align="center">
-  <a href="#-welcome-to-city">Welcome to City</a> ·
-  <a href="#-architecture">Architecture</a> ·
-  <a href="#-start-your-engine">Start your engine</a>
+  <img src="docs/assets/headers/stack.svg" alt="C++20 · SDL 3.4.22 · CMake 4.2+ · Ninja · Licence MIT" width="510">
+</p>
+
+<p align="center">
+  <a href="#demarrage">🔑 Démarrage</a>　·
+  <a href="#architecture">🏙️ Architecture</a>　·
+  <a href="#memoire">🔍 Mémoire</a>　·
+  <a href="#contribuer">🤝 Contribution</a>
 </p>
 
 ---
 
-## 🌴 Welcome to City
+City ouvre une fenêtre de **1280 × 720** et attend les événements SDL3. Pour quitter, fermez la fenêtre ou utilisez la commande **Quitter** de l’application. La touche <kbd>Échap</kbd> reste sans effet.
 
-**City** is the application. **Engine** is its C++20 static library.
+<sub>🌅 La bannière est une illustration conceptuelle générée par IA. La scène représentée ne s’affiche pas dans la fenêtre.</sub>
 
-The application initializes SDL3, opens a 1280 × 720 window titled **City** and waits for events. Closing the window ends the application. Startup and event errors are reported to the console and result in a failure exit status.
+<a name="demarrage"></a>
 
-> 🖼️ The banner is AI-generated concept artwork. The running application displays a window; it does not render the scene shown above.
+## ![01 · Démarrer City](docs/assets/headers/start.svg)
 
-<table>
-<tr>
-<td width="33%" align="center"><strong>🪟 WINDOW</strong><br><sub>SDL3 window creation<br>and close-event handling.</sub></td>
-<td width="33%" align="center"><strong>🛡️ OWNERSHIP</strong><br><sub>RAII-managed resources<br>and automatic cleanup.</sub></td>
-<td width="33%" align="center"><strong>🔍 DIAGNOSTICS</strong><br><sub>Compiler warnings<br>and Debug AddressSanitizer.</sub></td>
-</tr>
-</table>
+### 🍎 Prérequis sur Mac avec puce Apple
 
----
+- **Apple Clang et le SDK macOS**, fournis par Xcode ou ses outils en ligne de commande.
+- **CMake 4.2 ou version ultérieure**, **Ninja** et **Git**.
 
-## 🔧 Under the hood
+À la première configuration, CMake télécharge SDL 3.4.22. Une connexion Internet est nécessaire à cette étape.
 
-| Area | Available today |
-| :--- | :--- |
-| 🪟 Window | SDL3 window creation and close-event handling |
-| 🛡️ Ownership | RAII for SDL lifetime and window resources |
-| 🧩 Boundaries | Public window API with SDL implementation hidden through Pimpl |
-| 🚦 Errors | Input validation, exceptions and process exit status |
-| 🔧 Build | CMake targets for the `City` executable and `Engine` static library |
-| 🔍 Diagnostics | Compiler warnings and AddressSanitizer in Debug on the current Clang setup |
+### 🛠️ Avec CLion
 
-## 🧩 Architecture
+1. Ouvrez le dossier du dépôt et sélectionnez une chaîne de compilation avec **Apple Clang**, **CMake** et **Ninja**.
+2. Attendez la fin de la configuration et du téléchargement de SDL3.
+3. Choisissez le profil **Debug** et lancez la cible `city`.
+
+### ⌨️ Dans le terminal
+
+Placez-vous à la racine du dépôt avec `cmake`, `ninja` et `git` accessibles dans le terminal.
+
+🟢 **Debug**　·　Développement
+
+```sh
+cmake -S . -B build/debug -G Ninja -DCMAKE_BUILD_TYPE=Debug
+cmake --build build/debug --target city
+./build/debug/city
+```
+
+<details>
+<summary>🚀 <strong>Release</strong>　·　Version optimisée</summary>
+
+```sh
+cmake -S . -B build/release -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build/release --target city
+./build/release/city
+```
+
+</details>
+
+<a name="architecture"></a>
+
+## ![02 · Architecture du moteur](docs/assets/headers/architecture.svg)
+
+Le jeu configure la fenêtre et appelle [`engine::run`](engine/src/engine.cpp). Le moteur gère le cycle de vie de SDL3 et la boucle d’événements.
 
 ```mermaid
 flowchart TD
-    City["City · executable"] --> Engine["Engine · application loop"]
-    Engine --> Window["Window · public API"]
-    Engine --> Context["SdlContext · internal RAII owner"]
-    Window --> Impl["Window::Impl · private implementation"]
-    Impl --> SDL["SDL3 · platform library"]
-    Context --> SDL
+    city["city · main()"] --> engine["engine::run"]
+    engine --> window["window"]
+    engine --> context["sdl_context"]
+    window --> native["window::native_window"]
+    window -->|événements| sdl["SDL3"]
+    native --> sdl
+    context --> sdl
+
+    classDef game fill:#73174b,stroke:#ff80b5,color:#fff
+    classDef core fill:#392875,stroke:#9db6ff,color:#fff
+    classDef platform fill:#07524e,stroke:#53dfcf,color:#fff
+    class city game
+    class engine,window,native,context core
+    class sdl platform
 ```
 
-**Ownership follows lifetime.** SDL is initialized before the window is created. The window is destroyed before SDL shuts down, including when an exception interrupts execution.
+### ⚙️ Cibles [CMake](CMakeLists.txt)
 
-**Thread and lifetime contract.** Call `Engine::run()` on the main thread. Window creation, event handling and destruction stay on that thread. The internal `SdlContext` is the application's single active SDL context and must outlive every SDL resource. These are usage requirements; the code does not enforce thread identity or context uniqueness at runtime.
+| Cible | Type | Rôle |
+| :--- | :--- | :--- |
+| 🎮 `city` | Exécutable | Définit les paramètres de la fenêtre et appelle le moteur. |
+| ⚙️ `engine` | Bibliothèque statique | Expose `engine::run` et gère SDL3 en interne. |
+| 🎛️ `city_options` | Interface | Partage les avertissements et les options d’AddressSanitizer entre `city` et `engine` sans produire de binaire. |
 
-**Implementation details stay private.** SDL types do not appear in the public engine headers. `SdlContext` lives under `src/`, while `Window::Impl` and its resource deleter stay in `Window.cpp`.
+<details>
+<summary>🔄 <strong>De la création de la fenêtre à sa fermeture</strong></summary>
+
+1. **Configuration** — Dans [`game/main.cpp`](game/main.cpp), le jeu renseigne les trois champs de [`engine::engine_config`](engine/include/engine/engine.hpp). Le titre doit pointer vers une chaîne UTF-8 terminée par un caractère nul et valide pendant tout l’appel. La largeur et la hauteur doivent être strictement positives.
+
+2. **Démarrage** — Le jeu appelle `engine::run` sur le fil d’exécution principal et laisse au moteur l’usage exclusif de SDL. Le moteur initialise la vidéo, crée la fenêtre et vérifie son identifiant.
+
+3. **Événements** — `window::wait_event()` attend un événement. La méthode renvoie `window_event::close_requested` si la demande de fermeture vise cette fenêtre ou si SDL signale que l’application doit quitter. Pour tout autre événement, elle renvoie `window_event::ignored` et la boucle reprend.
+
+4. **Arrêt** — Le moteur détruit la fenêtre avant d’arrêter SDL. Après une fermeture normale, `engine::run` renvoie `true` et `main()` renvoie `EXIT_SUCCESS`. En cas d’exception standard, le moteur écrit un diagnostic sur la sortie d’erreur standard et renvoie `false`. Le jeu se termine alors avec `EXIT_FAILURE`.
+
+</details>
+
+<details>
+<summary>📂 <strong>Arborescence du projet</strong></summary>
 
 ```text
 city/
 ├── engine/
-│   ├── include/Engine/          # Public engine API
-│   │   ├── Engine.hpp
-│   │   └── Window.hpp
+│   ├── include/engine/         # Interface publique du moteur
+│   │   └── engine.hpp
 │   └── src/
-│       ├── Engine.cpp          # Application coordination
-│       ├── Window.cpp          # Window implementation
-│       └── platform/sdl/
-│           ├── SdlContext.hpp  # Internal SDL lifetime owner
-│           └── SdlContext.cpp
+│       ├── engine.cpp          # Coordination de l’application
+│       └── platform/
+│           ├── window.hpp      # Interface interne de la fenêtre
+│           ├── window.cpp
+│           └── sdl/
+│               ├── sdl_context.hpp
+│               └── sdl_context.cpp
 ├── game/
-│   └── main.cpp                # Entry point and exit status
-├── docs/assets/                # Project artwork
+│   └── main.cpp                # Configuration et point d’entrée du jeu
+├── docs/assets/
+│   ├── city_banner.png         # Bannière du projet
+│   └── headers/                # Titres et badges du README
 ├── CMakeLists.txt
-└── LICENSE
+├── LICENSE
+└── README.md
 ```
 
-## 🔑 Start your engine
+</details>
 
-### Requirements
+<a name="memoire"></a>
 
-- **macOS with Apple Silicon** — the current development platform.
-- **Apple Clang** and the macOS SDK, provided by Xcode or its Command Line Tools.
-- **CMake 4.2 or newer**, **Ninja** and **Git**.
-- Internet access for the first configuration: CMake fetches the pinned SDL3 release.
+## ![03 · Diagnostic mémoire](docs/assets/headers/memory.svg)
 
-### CLion
+**AddressSanitizer** détecte notamment les accès hors limites et les accès à une zone mémoire déjà libérée.
 
-1. Open the repository folder in CLion.
-2. Select an Apple Clang toolchain with CMake and Ninja.
-3. Let CMake configure the project and fetch SDL3.
-4. Select **City**, choose **Debug**, then run.
+| Configuration | Comportement par défaut |
+| :--- | :--- |
+| Debug · Apple Clang, GCC ou Clang avec la syntaxe GCC | AddressSanitizer activé |
+| Debug · MSVC ou clang-cl | Avertissements `/W4`, sans AddressSanitizer |
+| Release · Tous les compilateurs | Sans AddressSanitizer, quelle que soit l’option choisie |
 
-A window titled **City** should open. Close it to end the application.
+Pour modifier le réglage en **Debug**, ajoutez l’option à la commande de configuration ou au profil CMake de CLion, puis recompilez.
 
-### Command line
+- `-DCITY_ENABLE_ASAN=OFF` désactive AddressSanitizer.
+- `-DCITY_ENABLE_ASAN=ON` le réactive sur les compilateurs compatibles.
 
-From the repository root:
+CMake conserve ce choix dans le dossier de compilation.
 
-```sh
-cmake -S . -B build/debug -G Ninja -DCMAKE_BUILD_TYPE=Debug
-cmake --build build/debug --target City
-./build/debug/City
-```
+<a name="contribuer"></a>
 
-For an optimized build:
+## ![04 · Contribuer](docs/assets/headers/contribute.svg)
 
-```sh
-cmake -S . -B build/release -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build/release --target City
-./build/release/City
-```
+Limitez chaque contribution à un objectif précis. Lorsque c’est pertinent, indiquez comment vous avez vérifié la compilation ou le fonctionnement de l’application.
 
-> 🔍 Debug enables AddressSanitizer on the current Clang setup. It helps detect invalid memory accesses; it does not prove that the program is free of memory errors. Use Release for performance measurements.
+### ✍️ Conventions de code
 
-## 🛠️ Code conventions
-
-- **RAII:** `SdlContext` owns SDL initialization; `Window` owns its implementation and native window through `std::unique_ptr`.
-- **Explicit ownership:** neither `Window` nor `SdlContext` can be copied or moved.
-- **C++20:** compile-time window settings use `constexpr` and designated initialization; important return values use `[[nodiscard]]`.
-- **Error handling:** null titles and non-positive dimensions throw `std::invalid_argument`; SDL failures throw `std::runtime_error`. `Engine::run()` catches standard exceptions and reports failure to `main()`.
-
-## 🤝 Contributing
-
-Keep contributions focused and include build or runtime verification where relevant.
+- 🏷️ **Nommage** — Les identifiants C++, les fichiers sources et les cibles CMake du projet suivent la convention `snake_case`.
+- 💬 **Langue** — Les identifiants sont en anglais, les commentaires et la documentation en français.
+- 🧰 **C++20** — Le jeu utilise `constexpr` et les initialiseurs désignés pour configurer la fenêtre. L’attribut `[[nodiscard]]` signale les résultats à prendre en compte.
+- 🛡️ **Gestion des ressources (RAII)** — `window` et `sdl_context` interdisent la copie et le déplacement. La classe privée `window::native_window` gère la fenêtre SDL avec `std::unique_ptr`.
 
 ---
 
 <p align="center">
-  <strong>🌴 From the streets to the source.</strong><br>
-  Created by <a href="https://github.com/PanDiMou">PanDiMou</a> · <a href="LICENSE">MIT License</a>
+  <strong>🌴　Du bitume au code source.　🌊</strong><br>
+  <sub>Créé par <a href="https://github.com/PanDiMou"><strong>PanDiMou</strong></a>　·　<a href="LICENSE">Licence MIT</a>　·　<a href="#city">Retour en haut ↑</a></sub>
 </p>
