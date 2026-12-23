@@ -1,5 +1,9 @@
 <a name="city"></a>
 
+<p align="right">
+  <a href="README.en.md"><img src="docs/assets/headers/switch_en.svg" alt="English" width="146" height="36"></a>
+</p>
+
 <p align="center">
   <img src="docs/assets/city_banner.png" alt="City — Du bitume au code source" width="100%">
 </p>
@@ -133,7 +137,8 @@ city/
 │   └── headers/                # Titres et badges du README
 ├── CMakeLists.txt
 ├── LICENSE
-└── README.md
+├── README.md
+└── README.en.md
 ```
 
 </details>
@@ -166,7 +171,7 @@ Limitez chaque contribution à un objectif précis. Lorsque c’est pertinent, i
 ### ✍️ Conventions de code
 
 - 🏷️ **Nommage** — Les identifiants C++, les fichiers sources et les cibles CMake du projet suivent la convention `snake_case`.
-- 💬 **Langue** — Les identifiants sont en anglais, les commentaires et la documentation en français.
+- 💬 **Langue** — Les identifiants sont en anglais et les commentaires du code en français. Gardez les deux versions du README à jour.
 - 🧰 **C++20** — Le jeu utilise `constexpr` et les initialiseurs désignés pour configurer la fenêtre. L’attribut `[[nodiscard]]` signale les résultats à prendre en compte.
 - 🛡️ **Gestion des ressources (RAII)** — `window` et `sdl_context` interdisent la copie et le déplacement. La classe privée `window::native_window` gère la fenêtre SDL avec `std::unique_ptr`.
 

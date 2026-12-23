@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="574" height="36" viewBox="0 0 574 36" role="img">
+  <title>Technologies and license</title>
+  <rect x="0" width="94" height="36" rx="9" fill="#64f8e0"/>
+  <text x="47.0" y="24" text-anchor="middle" fill="#14142b" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="bold">C++20</text>
+  <rect x="104" width="136" height="36" rx="9" fill="#ff87bd"/>
+  <text x="172.0" y="24" text-anchor="middle" fill="#14142b" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="bold">SDL 3.4.22</text>
+  <rect x="250" width="144" height="36" rx="9" fill="#c7abff"/>
+  <text x="322.0" y="24" text-anchor="middle" fill="#14142b" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="bold">CMake 4.2+</text>
+  <rect x="404" width="90" height="36" rx="9" fill="#ffba72"/>
+  <text x="449.0" y="24" text-anchor="middle" fill="#14142b" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="bold">Ninja</text>
+  <rect x="504" width="70" height="36" rx="9" fill="#8bdcff"/>
+  <text x="539.0" y="24" text-anchor="middle" fill="#14142b" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="bold">MIT</text>
+</svg>
