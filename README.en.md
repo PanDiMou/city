@@ -25,7 +25,7 @@
 
 ---
 
-City opens a **1280 × 720** window and waits for SDL3 events. Close the window or choose **Quit** to exit. Pressing <kbd>Esc</kbd> has no effect.
+City opens a **1280 × 720** window and processes SDL3 events. Close the window or choose **Quit** to exit. Pressing <kbd>Esc</kbd> has no effect.
 
 <sub>🌅 The banner is AI-generated concept art. City currently displays an empty window.</sub>
 
@@ -108,7 +108,7 @@ flowchart TD
 
 2. **Startup** — The game calls `engine::run` on the main thread and gives the engine exclusive use of SDL. The engine initializes the video subsystem, creates the window, and checks its ID.
 
-3. **Events** — `window::wait_event()` waits for an event. It returns `window_event::close_requested` when the user requests to close this window or quit the application. For any other event, it returns `window_event::ignored` and the loop continues.
+3. **Events** — `window::poll_event()` returns `window_event::close_requested` when SDL signals a request to close this window or quit the application. Other events return `window_event::ignored`. If the queue is empty, the method immediately returns `window_event::none`.
 
 4. **Shutdown** — The engine destroys the window before shutting down SDL. On normal exit, `engine::run` returns `true` and `main()` returns `EXIT_SUCCESS`. If the engine catches a standard exception, it writes a diagnostic to standard error and returns `false`. The game then exits with `EXIT_FAILURE`.
 

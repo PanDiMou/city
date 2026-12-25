@@ -25,7 +25,7 @@
 
 ---
 
-City ouvre une fenêtre de **1280 × 720** et attend les événements SDL3. Pour quitter, fermez la fenêtre ou utilisez la commande **Quitter** de l’application. La touche <kbd>Échap</kbd> reste sans effet.
+City ouvre une fenêtre de **1280 × 720** et traite les événements SDL3. Pour quitter, fermez la fenêtre ou utilisez la commande **Quitter** de l’application. La touche <kbd>Échap</kbd> reste sans effet.
 
 <sub>🌅 La bannière est une illustration conceptuelle générée par IA. La scène représentée ne s’affiche pas dans la fenêtre.</sub>
 
@@ -108,7 +108,7 @@ flowchart TD
 
 2. **Démarrage** — Le jeu appelle `engine::run` sur le fil d’exécution principal et laisse au moteur l’usage exclusif de SDL. Le moteur initialise la vidéo, crée la fenêtre et vérifie son identifiant.
 
-3. **Événements** — `window::wait_event()` attend un événement. La méthode renvoie `window_event::close_requested` si la demande de fermeture vise cette fenêtre ou si SDL signale que l’application doit quitter. Pour tout autre événement, elle renvoie `window_event::ignored` et la boucle reprend.
+3. **Événements** — La méthode `window::poll_event()` renvoie `window_event::close_requested` pour une demande de fermeture de cette fenêtre ou de l’application, et `window_event::ignored` pour les autres événements. Si la file est vide, elle renvoie immédiatement `window_event::none`.
 
 4. **Arrêt** — Le moteur détruit la fenêtre avant d’arrêter SDL. Après une fermeture normale, `engine::run` renvoie `true` et `main()` renvoie `EXIT_SUCCESS`. En cas d’exception standard, le moteur écrit un diagnostic sur la sortie d’erreur standard et renvoie `false`. Le jeu se termine alors avec `EXIT_FAILURE`.
 

@@ -11,9 +11,11 @@ namespace engine::platform {
         int height {};
     };
 
-    /// Résultat transmis à la boucle du moteur après la lecture d’un événement.
+    /// Résultat de la lecture non bloquante d’un événement.
     enum class window_event {
-        /// Le moteur ignore cet événement et attend le suivant.
+        /// Aucun événement disponible dans la file.
+        none,
+        /// Un événement a été lu, mais ne nécessite aucune action.
         ignored,
         /// L’événement demande de fermer cette fenêtre ou de quitter l’application.
         close_requested
@@ -43,9 +45,10 @@ namespace engine::platform {
         window(window&&) = delete;
         window& operator=(window&&) = delete;
 
-        /// Attend le prochain événement et indique si la boucle doit s’arrêter.
-        /// Lève std::runtime_error si SDL ne parvient pas à lire l’événement.
-        [[nodiscard]] window_event wait_event() const;
+        /// Récupère le prochain événement sans attendre son arrivée.
+        /// Renvoie window_event::none si la file est vide.
+        /// Appelez cette méthode sur le fil d’exécution principal.
+        [[nodiscard]] window_event poll_event() const;
 
     private:
         class native_window;

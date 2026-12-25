@@ -60,13 +60,12 @@ namespace engine::platform {
 
     window::~window() = default;
 
-    window_event window::wait_event() const {
+    window_event window::poll_event() const {
         SDL_Event event {};
 
-        if (!SDL_WaitEvent(&event)) {
-            throw std::runtime_error {
-                std::string{"SDL_WaitEvent failed: "} + SDL_GetError()
-            };
+        // Une file vide est un état normal de la boucle.
+        if (!SDL_PollEvent(&event)) {
+            return window_event::none;
         }
 
         // SDL_EVENT_QUIT concerne toute l’application.

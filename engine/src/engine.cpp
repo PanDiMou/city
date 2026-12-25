@@ -21,7 +21,7 @@ namespace engine {
             bool running {true};
 
             while (running) {
-                running = window.wait_event() != platform::window_event::close_requested;
+                running = window.poll_event() != platform::window_event::close_requested;
             }
 
             return true;
