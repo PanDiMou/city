@@ -8,6 +8,23 @@
 #include <iostream>
 
 namespace engine {
+    namespace {
+        /// Traite les événements disponibles sans bloquer la boucle moteur.
+        /// Renvoie true quand la file est vide, ou false dès qu’une fermeture est demandée.
+        [[nodiscard]] bool process_events(const platform::window& window) {
+            while (true) {
+                switch (window.poll_event()) {
+                    case platform::window_event::none:
+                        return true;
+                    case platform::window_event::close_requested:
+                        return false;
+                    case platform::window_event::ignored:
+                        continue;
+                }
+            }
+        }
+    }
+
     bool run(const engine_config& engine_config) {
         try {
             // Le contexte est créé en premier pour être détruit en dernier.
@@ -25,7 +42,8 @@ namespace engine {
 
             while (running) {
                 [[maybe_unused]] const auto delta_time {clock.tick()};
-                running = window.poll_event() != platform::window_event::close_requested;
+
+                running = process_events(window);
             }
 
             return true;
