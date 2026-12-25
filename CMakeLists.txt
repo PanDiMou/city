@@ -47,6 +47,8 @@ endif()
 # Son interface publique se trouve dans engine/include.
 add_library(engine STATIC
         engine/src/engine.cpp
+        engine/src/core/clock.hpp
+        engine/src/core/clock.cpp
         engine/include/engine/engine.hpp
         engine/src/platform/window.hpp
         engine/src/platform/window.cpp
