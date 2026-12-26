@@ -28,6 +28,9 @@ namespace engine {
                 }
             }
         }
+
+        /// Met à jour la simulation selon le temps écoulé depuis la dernière mesure.
+        void update([[maybe_unused]] const delta_time elapsed_time) { }
     }
 
     bool run(const engine_config& engine_config) {
@@ -51,12 +54,13 @@ namespace engine {
 
             while (running) {
                 // Le premier appel mesure le temps écoulé depuis la création de l’horloge.
-                [[maybe_unused]] const delta_time elapsed_time {clock.tick()};
+                const delta_time elapsed_time {clock.tick()};
 
                 running = process_events(window);
 
-                // En cas de fermeture, quitte la boucle sans attendre la prochaine échéance.
+                // En cas de fermeture, ignore la simulation et l’attente.
                 if (running) {
+                    update(elapsed_time);
                     pacer.wait();
                 }
             }
