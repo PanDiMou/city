@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="164" viewBox="0 0 720 164" role="img">
-<title>Cibles CMake city Exécutable qui configure la fenêtre et la cadence. engine Bibliothèque statique qui expose engine::run et gère SDL3 en interne. city_options Cible INTERFACE qui partage les avertissements et les options de diagnostic sans produire de binaire. CMakeLists.txt  ↗</title>
+<title>Cibles CMake CMakeLists.txt  ↗ city Exécutable qui configure la fenêtre et la cadence, puis appelle engine::run. engine Bibliothèque statique qui traite les événements et régule la boucle. Son interface publique ne dépend pas de SDL3. city_options Cible INTERFACE qui partage les avertissements et les options ASan entre city et engine, sans produire de binaire.</title>
 <defs>
  <linearGradient id="bg" x2="1" y2="0.5"><stop stop-color="#16152f"/><stop offset="1" stop-color="#252046"/></linearGradient>
  <linearGradient id="edge"><stop stop-color="#5ef6db"/><stop offset="1" stop-color="#85ceff"/></linearGradient>
@@ -8,15 +8,15 @@
 <path transform="scale(1 .8)" d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
 <g font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
 <path transform="translate(16 13.6) scale(.8)" d="M14 1L26 8V21L14 27L2 21V8ZM2 8L14 15L26 8M14 15V27M8 5L20 11" fill="none" stroke="#5ef6db" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="49" y="30.4" fill="#5ef6db" font-size="14.4" font-weight="850" font-style="italic">Cibles CMake</text>
-<text x="702" y="29.6" fill="#5ef6db" font-size="11.7" font-weight="700" text-anchor="end">CMakeLists.txt  ↗</text>
-<text x="18" y="55.2" fill="#5ef6db" font-size="12.2" font-weight="800" >city</text>
-<text x="186" y="55.2" fill="#f5f2ff" font-size="12.2" font-weight="500" >Exécutable qui configure la fenêtre et la cadence.</text>
-<text x="18" y="80" fill="#5ef6db" font-size="12.2" font-weight="800" >engine</text>
-<text x="186" y="80" fill="#f5f2ff" font-size="12.2" font-weight="500" >Bibliothèque statique qui expose engine::run et gère</text>
-<text x="186" y="99.2" fill="#f5f2ff" font-size="12.2" font-weight="500" >SDL3 en interne.</text>
-<text x="18" y="124" fill="#5ef6db" font-size="12.2" font-weight="800" >city_options</text>
-<text x="186" y="124" fill="#f5f2ff" font-size="12.2" font-weight="500" >Cible INTERFACE qui partage les avertissements et les</text>
-<text x="186" y="143.2" fill="#f5f2ff" font-size="12.2" font-weight="500" >options de diagnostic sans produire de binaire.</text>
+<text x="49" y="29.9" fill="#5ef6db" font-size="13" font-weight="850" font-style="italic">Cibles CMake</text>
+<text x="702" y="29.4" fill="#5ef6db" font-size="11" font-weight="700" text-anchor="end">CMakeLists.txt  ↗</text>
+<text x="18" y="54.8" fill="#5ef6db" font-size="11" font-weight="800" >city</text>
+<text x="186" y="54.4" fill="#f5f2ff" font-size="10" font-weight="500" >Exécutable qui configure la fenêtre et la cadence, puis appelle engine::run.</text>
+<text x="18" y="79.5" fill="#5ef6db" font-size="11" font-weight="800" >engine</text>
+<text x="186" y="79.2" fill="#f5f2ff" font-size="10" font-weight="500" >Bibliothèque statique qui traite les événements et régule la boucle.</text>
+<text x="186" y="98.5" fill="#f5f2ff" font-size="10" font-weight="500" >Son interface publique ne dépend pas de SDL3.</text>
+<text x="18" y="123.5" fill="#5ef6db" font-size="11" font-weight="800" >city_options</text>
+<text x="186" y="123.2" fill="#f5f2ff" font-size="10" font-weight="500" >Cible INTERFACE qui partage les avertissements et les options ASan</text>
+<text x="186" y="142.5" fill="#f5f2ff" font-size="10" font-weight="500" >entre city et engine, sans produire de binaire.</text>
 </g>
 </svg>

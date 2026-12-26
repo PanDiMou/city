@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="153.6" viewBox="0 0 720 153.6" role="img">
-<title>Apple Clang — macOS SDK via Xcode or Command Line Tools · Build tools — CMake 4.2+   /   Ninja   /   Git · SDL 3.4.22 — Downloaded by CMake on first configuration</title>
+<title>Apple Clang Xcode or the Command Line Tools provide the macOS SDK. Build tools The commands below use CMake 4.2 or later, Ninja and Git. SDL 3.4.22 CMake fetches the release-3.4.22 tag using FetchContent.</title>
 <defs>
  <linearGradient id="bg" x2="1" y2="0.5"><stop stop-color="#16152f"/><stop offset="1" stop-color="#252046"/></linearGradient>
  <linearGradient id="edge"><stop stop-color="#ff82c3"/><stop offset="1" stop-color="#ffbd81"/></linearGradient>
@@ -8,15 +8,15 @@
 <path transform="scale(1 .8)" d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
 <g font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
 <path transform="translate(16 14.4) scale(.8)" d="M14 1L26 8V21L14 27L2 21V8ZM2 8L14 15L26 8M14 15V27M8 5L20 11" fill="none" stroke="#ff82c3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="68" y="31.2" fill="#ff82c3" font-size="12.6" font-weight="800" >Apple Clang</text>
-<text x="239" y="31.2" fill="#f5f2ff" font-size="12.2" font-weight="500" >macOS SDK via Xcode or Command Line Tools</text>
+<text x="68" y="30.6" fill="#ff82c3" font-size="11" font-weight="800" >Apple Clang</text>
+<text x="239" y="30.4" fill="#f5f2ff" font-size="10" font-weight="500" >Xcode or the Command Line Tools provide the macOS SDK.</text>
 <path transform="scale(1 .8)" d="M22 64H698" stroke="#484265"/>
 <path transform="translate(16 65.6) scale(.8)" d="M3 6L11 14L3 22M14 22H25" fill="none" stroke="#ffbd81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="68" y="82.4" fill="#ffbd81" font-size="12.6" font-weight="800" >Build tools</text>
-<text x="239" y="82.4" fill="#f5f2ff" font-size="12.2" font-weight="500" >CMake 4.2+   /   Ninja   /   Git</text>
+<text x="68" y="81.9" fill="#ffbd81" font-size="11" font-weight="800" >Build tools</text>
+<text x="239" y="81.7" fill="#f5f2ff" font-size="10" font-weight="500" >The commands below use CMake 4.2 or later, Ninja and Git.</text>
 <path transform="scale(1 .8)" d="M22 128H698" stroke="#484265"/>
 <path transform="translate(16 116.8) scale(.8)" d="M14 2V18M7 11L14 18L21 11M3 18V25H25V18" fill="none" stroke="#5ef6db" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="68" y="133.6" fill="#5ef6db" font-size="12.6" font-weight="800" >SDL 3.4.22</text>
-<text x="239" y="133.6" fill="#f5f2ff" font-size="12.2" font-weight="500" >Downloaded by CMake on first configuration</text>
+<text x="68" y="133.0" fill="#5ef6db" font-size="11" font-weight="800" >SDL 3.4.22</text>
+<text x="239" y="132.8" fill="#f5f2ff" font-size="10" font-weight="500" >CMake fetches the release-3.4.22 tag using FetchContent.</text>
 </g>
 </svg>

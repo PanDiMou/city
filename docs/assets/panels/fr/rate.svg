@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="114.4" viewBox="0 0 720 114.4" role="img">
-<title>Cadence de la boucle Avec target_frequency = 30, chaque itération dispose de 33,33 ms, traitement des événements compris. La cadence réelle dépend de la charge et du réveil du fil par le système. game/main.cpp  ↗</title>
+<title>Cadence de la boucle game/main.cpp  ↗ Dans game/main.cpp, target_frequency = 30 fixe un intervalle cible de 33,33 ms entre deux débuts de boucle. Le traitement des événements et l’appel à update() occupent une partie de cet intervalle. Si l’échéance est déjà passée, pacer.wait() revient sans attendre. La cadence réelle peut donc varier.</title>
 <defs>
  <linearGradient id="bg" x2="1" y2="0.5"><stop stop-color="#16152f"/><stop offset="1" stop-color="#252046"/></linearGradient>
  <linearGradient id="edge"><stop stop-color="#5ef6db"/><stop offset="1" stop-color="#85ceff"/></linearGradient>
@@ -8,10 +8,10 @@
 <path transform="scale(1 .8)" d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
 <g font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
 <path transform="translate(16 13.6) scale(.8)" d="M14 2A12 12 0 1 1 13.99 2M14 7V14L20 17" fill="none" stroke="#5ef6db" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="49" y="30.4" fill="#5ef6db" font-size="14.4" font-weight="850" font-style="italic">Cadence de la boucle</text>
-<text x="702" y="29.6" fill="#5ef6db" font-size="11.7" font-weight="700" text-anchor="end">game/main.cpp  ↗</text>
-<text x="18" y="55.2" fill="#f5f2ff" font-size="12.2" font-weight="500" >Avec target_frequency = 30, chaque itération dispose de 33,33 ms,</text>
-<text x="18" y="74.4" fill="#f5f2ff" font-size="12.2" font-weight="500" >traitement des événements compris. La cadence réelle dépend de la</text>
-<text x="18" y="93.6" fill="#f5f2ff" font-size="12.2" font-weight="500" >charge et du réveil du fil par le système.</text>
+<text x="49" y="29.9" fill="#5ef6db" font-size="13" font-weight="850" font-style="italic">Cadence de la boucle</text>
+<text x="702" y="29.4" fill="#5ef6db" font-size="11" font-weight="700" text-anchor="end">game/main.cpp  ↗</text>
+<text x="18" y="54.4" fill="#f5f2ff" font-size="10" font-weight="500" >Dans game/main.cpp, target_frequency = 30 fixe un intervalle cible de 33,33 ms entre deux débuts de boucle.</text>
+<text x="18" y="73.7" fill="#f5f2ff" font-size="10" font-weight="500" >Le traitement des événements et l’appel à update() occupent une partie de cet intervalle.</text>
+<text x="18" y="92.9" fill="#f5f2ff" font-size="10" font-weight="500" >Si l’échéance est déjà passée, pacer.wait() revient sans attendre. La cadence réelle peut donc varier.</text>
 </g>
 </svg>

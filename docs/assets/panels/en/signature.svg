@@ -7,6 +7,6 @@
 <rect width="720" height="53.6" rx="10" fill="url(#bg)"/>
 <path transform="scale(1 .8)" d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
 <g font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
-<text x="360" y="33.6" fill="url(#edge)" font-size="17.1" font-weight="850" text-anchor="middle" font-style="italic">From the streets to the source.</text>
+<text x="360" y="32.2" fill="url(#edge)" font-size="13" font-weight="850" text-anchor="middle" font-style="italic">From the streets to the source.</text>
 </g>
 </svg>

@@ -92,17 +92,24 @@ flowchart TD
 Dans [`game/main.cpp`](../game/main.cpp), `target_frequency = 30` fixe un intervalle cible de **33,33 ms** entre deux débuts d’itération. Le temps de traitement des événements est inclus dans cet intervalle. La cadence réelle dépend de la charge et du réveil du fil par le système.
 
 <img src="assets/panels/fr/timing.svg" alt="Exemple à 30 Hz avec 8 ms de travail et 25,33 ms avant la prochaine échéance." width="100%">
+
+### Une itération de la boucle moteur
+
+<img src="assets/panels/fr/loop.svg" alt="clock.tick() mesure le temps écoulé. Si process_events(window) signale une fermeture, le moteur détruit la fenêtre puis arrête SDL. Sinon, il appelle update(elapsed_time), puis pacer.wait() avant la mesure suivante." width="100%">
+
 1. 🎛️ **Configuration** — Dans [`game/main.cpp`](../game/main.cpp), le jeu renseigne les quatre champs de [`engine::engine_config`](../engine/include/engine/engine.hpp). Le titre doit pointer vers une chaîne UTF-8 terminée par un caractère nul et valide pendant tout l’appel. La largeur et la hauteur doivent être strictement positives. Le régulateur rejette toute fréquence inférieure à 1 Hz ou trop élevée pour la résolution de l’horloge.
 
-2. 🚀 **Démarrage** — Le jeu appelle `engine::run` sur le fil d’exécution principal et laisse au moteur l’usage exclusif de SDL. Le moteur initialise la vidéo, crée la fenêtre et vérifie son identifiant.
+2. 🚀 **Démarrage** — Le jeu appelle `engine::run` sur le fil d’exécution principal et laisse au moteur l’usage exclusif de SDL. Le moteur valide la fréquence avant d’initialiser SDL. Il crée ensuite la fenêtre, vérifie son identifiant et appelle `pacer.reset()` pour exclure le démarrage de la première période.
 
 3. ⏱️ **Mesure du temps** — Au début de chaque itération, [`clock::tick()`](../engine/src/core/clock.cpp) mesure la durée écoulée depuis l’appel précédent avec `std::chrono::steady_clock`. La première mesure commence après la création de la fenêtre.
 
-4. 🎮 **Événements** — `process_events()` appelle [`window::poll_event()`](../engine/src/platform/window.cpp) jusqu’à ce que la file soit vide (`none`). Il passe à l’événement suivant si le résultat vaut `ignored`. Dès qu’une demande de fermeture de la fenêtre ou de l’application est détectée (`close_requested`), la boucle se termine sans attendre la prochaine échéance.
+4. 🎮 **Événements** — `process_events()` appelle [`window::poll_event()`](../engine/src/platform/window.cpp) jusqu’à ce que la file soit vide (`none`). Il passe à l’événement suivant si le résultat vaut `ignored`. Dès qu’une demande de fermeture de la fenêtre ou de l’application est détectée (`close_requested`), la boucle se termine sans appeler `update()` ni `pacer.wait()`.
 
-5. 🌙 **Régulation** — [`frame_pacer::wait()`](../engine/src/core/frame_pacer.cpp) utilise `std::this_thread::sleep_until` pour attendre la prochaine échéance sans attente active. Si l’échéance suivante est déjà dépassée, le régulateur repart de l’heure courante pour éviter d’enchaîner les itérations en retard.
+5. 🔄 **Simulation** — [`update(elapsed_time)`](../engine/src/engine.cpp) reçoit le temps écoulé en secondes. Le type `delta_time` est un alias de `std::chrono::duration<double>`. La fonction est encore vide.
 
-6. 🏁 **Arrêt** — Le moteur détruit la fenêtre avant d’arrêter SDL. Après une fermeture normale, `engine::run` renvoie `true` et `main()` renvoie `EXIT_SUCCESS`. En cas d’exception standard, le moteur écrit un diagnostic sur la sortie d’erreur standard et renvoie `false`. Le jeu se termine alors avec `EXIT_FAILURE`.
+6. 🌙 **Régulation** — [`frame_pacer::wait()`](../engine/src/core/frame_pacer.cpp) utilise `std::this_thread::sleep_until` pour attendre la prochaine échéance sans attente active. Si l’échéance suivante est déjà dépassée, le régulateur repart de l’heure courante pour éviter d’enchaîner les itérations en retard.
+
+7. 🏁 **Arrêt** — Le moteur détruit la fenêtre avant d’arrêter SDL. Après une fermeture normale, `engine::run` renvoie `true` et `main()` renvoie `EXIT_SUCCESS`. En cas d’exception standard, le moteur écrit un diagnostic sur la sortie d’erreur standard et renvoie `false`. Le jeu se termine alors avec `EXIT_FAILURE`.
 
 ```text
 city/

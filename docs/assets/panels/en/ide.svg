@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="144.8" viewBox="0 0 720 144.8" role="img">
-<title>CLion 01   Open Open the repository folder in CLion. 02   Configure Select Apple Clang, CMake and Ninja. Wait for configuration to finish. 03   Run Choose the Debug profile and run the city target. </title>
+<title>CLion 01   Open Open the folder containing City’s top-level CMakeLists.txt. 02   Configure Select Apple Clang, CMake and Ninja in the toolchain settings. Wait for CMake to finish configuring SDL3 and City. 03   Run Select the Debug profile and run the city target.</title>
 <defs>
  <linearGradient id="bg" x2="1" y2="0.5"><stop stop-color="#16152f"/><stop offset="1" stop-color="#252046"/></linearGradient>
  <linearGradient id="edge"><stop stop-color="#ff82c3"/><stop offset="1" stop-color="#85ceff"/></linearGradient>
@@ -8,13 +8,13 @@
 <path transform="scale(1 .8)" d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
 <g font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
 <path transform="translate(16 13.6) scale(.8)" d="M8 6L1 14L8 22M20 6L27 14L20 22M17 3L11 25" fill="none" stroke="#ff82c3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="49" y="30.4" fill="#ff82c3" font-size="14.4" font-weight="850" font-style="italic">CLion</text>
-<text x="18" y="55.2" fill="#ff82c3" font-size="12.2" font-weight="800" >01   Open</text>
-<text x="186" y="55.2" fill="#f5f2ff" font-size="12.2" font-weight="500" >Open the repository folder in CLion.</text>
-<text x="18" y="80" fill="#ff82c3" font-size="12.2" font-weight="800" >02   Configure</text>
-<text x="186" y="80" fill="#f5f2ff" font-size="12.2" font-weight="500" >Select Apple Clang, CMake and Ninja. Wait for</text>
-<text x="186" y="99.2" fill="#f5f2ff" font-size="12.2" font-weight="500" >configuration to finish.</text>
-<text x="18" y="124" fill="#ff82c3" font-size="12.2" font-weight="800" >03   Run</text>
-<text x="186" y="124" fill="#f5f2ff" font-size="12.2" font-weight="500" >Choose the Debug profile and run the city target.</text>
+<text x="49" y="29.9" fill="#ff82c3" font-size="13" font-weight="850" font-style="italic">CLion</text>
+<text x="18" y="54.8" fill="#ff82c3" font-size="11" font-weight="800" >01   Open</text>
+<text x="186" y="54.4" fill="#f5f2ff" font-size="10" font-weight="500" >Open the folder containing City’s top-level CMakeLists.txt.</text>
+<text x="18" y="79.5" fill="#ff82c3" font-size="11" font-weight="800" >02   Configure</text>
+<text x="186" y="79.2" fill="#f5f2ff" font-size="10" font-weight="500" >Select Apple Clang, CMake and Ninja in the toolchain settings.</text>
+<text x="186" y="98.5" fill="#f5f2ff" font-size="10" font-weight="500" >Wait for CMake to finish configuring SDL3 and City.</text>
+<text x="18" y="123.5" fill="#ff82c3" font-size="11" font-weight="800" >03   Run</text>
+<text x="186" y="123.2" fill="#f5f2ff" font-size="10" font-weight="500" >Select the Debug profile and run the city target.</text>
 </g>
 </svg>

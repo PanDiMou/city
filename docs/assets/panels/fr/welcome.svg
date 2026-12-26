@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="139.2" viewBox="0 0 720 139.2" role="img">
-<title>La fenêtre de City Fermez la fenêtre ou choisissez Quitter pour arrêter City. La touche Échap reste sans effet. La bannière est une illustration créée par IA. La scène représentée ne figure pas dans la fenêtre. Guide en texte  ↗</title>
+<title>La fenêtre de City Guide en texte  ↗ City ouvre une fenêtre de 1 280 × 720. Pour quitter, fermez la fenêtre ou choisissez Quitter. La touche Échap ne déclenche aucune action. La bannière est une illustration générée par IA. Le moteur ne dessine pas encore de scène dans la fenêtre.</title>
 <defs>
  <linearGradient id="bg" x2="1" y2="0.5"><stop stop-color="#16152f"/><stop offset="1" stop-color="#252046"/></linearGradient>
  <linearGradient id="edge"><stop stop-color="#ff82c3"/><stop offset="1" stop-color="#85ceff"/></linearGradient>
@@ -8,11 +8,11 @@
 <path transform="scale(1 .8)" d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
 <g font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
 <path transform="translate(16 13.6) scale(.8)" d="M2 4H26V24H2ZM2 10H26M6 7H7M10 7H11" fill="none" stroke="#ff82c3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="49" y="30.4" fill="#ff82c3" font-size="14.4" font-weight="850" font-style="italic">La fenêtre de City</text>
-<text x="702" y="29.6" fill="#ff82c3" font-size="11.7" font-weight="700" text-anchor="end">Guide en texte  ↗</text>
-<text x="18" y="55.2" fill="#f5f2ff" font-size="12.2" font-weight="500" >Fermez la fenêtre ou choisissez Quitter pour arrêter City. La touche</text>
-<text x="18" y="74.4" fill="#f5f2ff" font-size="12.2" font-weight="500" >Échap reste sans effet.</text>
-<text x="18" y="99.2" fill="#f5f2ff" font-size="12.2" font-weight="500" >La bannière est une illustration créée par IA. La scène représentée ne</text>
-<text x="18" y="118.4" fill="#f5f2ff" font-size="12.2" font-weight="500" >figure pas dans la fenêtre.</text>
+<text x="49" y="29.9" fill="#ff82c3" font-size="13" font-weight="850" font-style="italic">La fenêtre de City</text>
+<text x="702" y="29.4" fill="#ff82c3" font-size="11" font-weight="700" text-anchor="end">Guide en texte  ↗</text>
+<text x="18" y="54.4" fill="#f5f2ff" font-size="10" font-weight="500" >City ouvre une fenêtre de 1 280 × 720. Pour quitter, fermez la fenêtre ou choisissez Quitter.</text>
+<text x="18" y="73.7" fill="#f5f2ff" font-size="10" font-weight="500" >La touche Échap ne déclenche aucune action.</text>
+<text x="18" y="98.5" fill="#f5f2ff" font-size="10" font-weight="500" >La bannière est une illustration générée par IA.</text>
+<text x="18" y="117.7" fill="#f5f2ff" font-size="10" font-weight="500" >Le moteur ne dessine pas encore de scène dans la fenêtre.</text>
 </g>
 </svg>

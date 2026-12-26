@@ -92,17 +92,24 @@ flowchart TD
 In [`game/main.cpp`](../game/main.cpp), `target_frequency = 30` sets a target interval of **33.33 ms** between the starts of consecutive iterations. This includes time spent processing events. The actual rate depends on the workload and when the operating system wakes the thread.
 
 <img src="assets/panels/en/timing.svg" alt="Example at 30 Hz with 8 ms of work and 25.33 ms until the next deadline." width="100%">
+
+### One engine loop iteration
+
+<img src="assets/panels/en/loop.svg" alt="clock.tick() measures elapsed time. If process_events(window) reports a close request, the engine destroys the window and shuts down SDL. Otherwise it calls update(elapsed_time), then pacer.wait() before the next measurement." width="100%">
+
 1. 🎛️ **Configuration** — In [`game/main.cpp`](../game/main.cpp), the game sets all four fields of [`engine::engine_config`](../engine/include/engine/engine.hpp). The title must point to a null-terminated UTF-8 string that remains valid throughout the call. Width and height must both be positive. The pacer rejects frequencies below 1 Hz or too high for the clock’s resolution.
 
-2. 🚀 **Startup** — The game calls `engine::run` on the main thread and gives the engine exclusive use of SDL. The engine initializes the video subsystem, creates the window, and checks its ID.
+2. 🚀 **Startup** — The game calls `engine::run` on the main thread and gives the engine exclusive use of SDL. The engine validates the frequency before initializing SDL. It then creates the window, checks its ID and calls `pacer.reset()` to exclude startup time from the first period.
 
 3. ⏱️ **Timing** — At the start of each iteration, [`clock::tick()`](../engine/src/core/clock.cpp) uses `std::chrono::steady_clock` to measure the time since the previous call. The first interval starts after window creation.
 
-4. 🎮 **Events** — `process_events()` calls [`window::poll_event()`](../engine/src/platform/window.cpp) until the queue is empty (`none`). It skips events marked `ignored`. A request to close the window or quit the application (`close_requested`) ends the loop without waiting for the next deadline.
+4. 🎮 **Events** — `process_events()` calls [`window::poll_event()`](../engine/src/platform/window.cpp) until the queue is empty (`none`). It skips events marked `ignored`. A request to close the window or quit the application (`close_requested`) ends the loop without calling `update()` or `pacer.wait()`.
 
-5. 🌙 **Pacing** — [`frame_pacer::wait()`](../engine/src/core/frame_pacer.cpp) uses `std::this_thread::sleep_until` to wait for the next deadline without busy-waiting. If the following deadline has already passed, the pacer reschedules from the current time to avoid a burst of catch-up iterations.
+5. 🔄 **Simulation** — [`update(elapsed_time)`](../engine/src/engine.cpp) receives elapsed time in seconds. The `delta_time` type is an alias for `std::chrono::duration<double>`. The function is currently empty.
 
-6. 🏁 **Shutdown** — The engine destroys the window before shutting down SDL. On normal exit, `engine::run` returns `true` and `main()` returns `EXIT_SUCCESS`. If the engine catches a standard exception, it writes a diagnostic to standard error and returns `false`. The game then exits with `EXIT_FAILURE`.
+6. 🌙 **Pacing** — [`frame_pacer::wait()`](../engine/src/core/frame_pacer.cpp) uses `std::this_thread::sleep_until` to wait for the next deadline without busy-waiting. If the following deadline has already passed, the pacer reschedules from the current time to avoid a burst of catch-up iterations.
+
+7. 🏁 **Shutdown** — The engine destroys the window before shutting down SDL. On normal exit, `engine::run` returns `true` and `main()` returns `EXIT_SUCCESS`. If the engine catches a standard exception, it writes a diagnostic to standard error and returns `false`. The game then exits with `EXIT_FAILURE`.
 
 ```text
 city/

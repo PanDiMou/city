@@ -7,26 +7,26 @@
 <rect width="720" height="294.4" rx="10" fill="url(#bg)"/>
 <path transform="scale(1 .8)" d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
 <g font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
-<text x="18" y="28" fill="#5ef6db" font-size="14.4" font-weight="800" font-style="italic">Du jeu à SDL3</text>
-<text x="694" y="27.2" fill="#5ef6db" font-size="11.7" font-weight="700" text-anchor="end">engine.cpp  ↗</text>
+<text x="18" y="27.6" fill="#5ef6db" font-size="13" font-weight="800" font-style="italic">Du jeu à SDL3</text>
+<text x="694" y="27.0" fill="#5ef6db" font-size="11" font-weight="700" text-anchor="end">engine.cpp  ↗</text>
 <path transform="scale(1 .8)" d="M360 92V112" fill="none" stroke="#8286b2" stroke-width="2"/>
 <path transform="scale(1 .8)" d="M360 154V171H94V192M360 171H628V192M265 171V192M453 171V192" fill="none" stroke="#8286b2" stroke-width="2"/>
 <path transform="scale(1 .8)" d="M453 234V251M389 234V327H452M628 234V327H590M509 293V306" fill="none" stroke="#8286b2" stroke-width="2"/>
 <rect x="258" y="40" width="204" height="33.6" rx="10" stroke="#ff82c3" fill="#15152f" stroke-width="2"/>
-<text x="360.0" y="60.8" fill="#ff82c3" font-size="11.7" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">city · main()</text>
+<text x="360.0" y="60.6" fill="#ff82c3" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">city · main()</text>
 <rect x="258" y="89.6" width="204" height="33.6" rx="10" stroke="#c6a9ff" fill="#15152f" stroke-width="2"/>
-<text x="360.0" y="110.4" fill="#c6a9ff" font-size="11.7" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">engine::run</text>
+<text x="360.0" y="110.2" fill="#c6a9ff" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">engine::run</text>
 <rect x="14" y="153.6" width="160" height="33.6" rx="10" stroke="#ffbd81" fill="#15152f" stroke-width="2"/>
-<text x="94.0" y="174.4" fill="#ffbd81" font-size="11.7" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">core::clock</text>
+<text x="94.0" y="174.2" fill="#ffbd81" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">core::clock</text>
 <rect x="184" y="153.6" width="175" height="33.6" rx="10" stroke="#ffbd81" fill="#15152f" stroke-width="2"/>
-<text x="271.5" y="174.4" fill="#ffbd81" font-size="11.7" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">core::frame_pacer</text>
+<text x="271.5" y="174.2" fill="#ffbd81" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">core::frame_pacer</text>
 <rect x="369" y="153.6" width="158" height="33.6" rx="10" stroke="#c6a9ff" fill="#15152f" stroke-width="2"/>
-<text x="448.0" y="174.4" fill="#c6a9ff" font-size="11.7" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">window</text>
+<text x="448.0" y="174.2" fill="#c6a9ff" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">window</text>
 <rect x="537" y="153.6" width="169" height="33.6" rx="10" stroke="#c6a9ff" fill="#15152f" stroke-width="2"/>
-<text x="621.5" y="174.4" fill="#c6a9ff" font-size="11.7" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">sdl_context</text>
+<text x="621.5" y="174.2" fill="#c6a9ff" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">sdl_context</text>
 <rect x="406" y="200.8" width="206" height="33.6" rx="10" stroke="#c6a9ff" fill="#15152f" stroke-width="2"/>
-<text x="509.0" y="221.6" fill="#c6a9ff" font-size="11.7" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">window::native_window</text>
+<text x="509.0" y="221.4" fill="#c6a9ff" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">window::native_window</text>
 <rect x="452" y="244.8" width="138" height="33.6" rx="10" stroke="#5ef6db" fill="#15152f" stroke-width="2"/>
-<text x="521.0" y="265.6" fill="#5ef6db" font-size="11.7" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">SDL3</text>
+<text x="521.0" y="265.4" fill="#5ef6db" font-size="11" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">SDL3</text>
 </g>
 </svg>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="76" viewBox="0 0 720 76" role="img">
-<title>Engine lifecycle Configuration, startup, timing, events, pacing and shutdown. Expand  ↓</title>
+<title>Engine lifecycle Expand  ↓ The engine checks the frequency before starting SDL. A close request skips update() and pacer.wait().</title>
 <defs>
  <linearGradient id="bg" x2="1" y2="0.5"><stop stop-color="#16152f"/><stop offset="1" stop-color="#252046"/></linearGradient>
  <linearGradient id="edge"><stop stop-color="#5ef6db"/><stop offset="1" stop-color="#85ceff"/></linearGradient>
@@ -8,8 +8,8 @@
 <path transform="scale(1 .8)" d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
 <g font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
 <path transform="translate(16 13.6) scale(.8)" d="M1 15H7L11 5L17 23L21 15H27" fill="none" stroke="#5ef6db" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="49" y="30.4" fill="#5ef6db" font-size="14.4" font-weight="850" font-style="italic">Engine lifecycle</text>
-<text x="702" y="29.6" fill="#5ef6db" font-size="11.7" font-weight="700" text-anchor="end">Expand  ↓</text>
-<text x="18" y="55.2" fill="#f5f2ff" font-size="12.2" font-weight="500" >Configuration, startup, timing, events, pacing and shutdown.</text>
+<text x="49" y="29.9" fill="#5ef6db" font-size="13" font-weight="850" font-style="italic">Engine lifecycle</text>
+<text x="702" y="29.4" fill="#5ef6db" font-size="11" font-weight="700" text-anchor="end">Expand  ↓</text>
+<text x="18" y="54.4" fill="#f5f2ff" font-size="10" font-weight="500" >The engine checks the frequency before starting SDL. A close request skips update() and pacer.wait().</text>
 </g>
 </svg>

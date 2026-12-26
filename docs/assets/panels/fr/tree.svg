@@ -7,42 +7,42 @@
 <rect width="720" height="572" rx="10" fill="url(#bg)"/>
 <path transform="scale(1 .8)" d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
 <g font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
-<text x="20" y="23.2" fill="#5ef6db" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">city/</text>
-<text x="20" y="41.6" fill="#5ef6db" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">├── engine/</text>
-<text x="20" y="60" fill="#5ef6db" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│   ├── include/engine/</text>
-<text x="382" y="60" fill="#ffbd81" font-size="11.7" font-weight="500" >Interface publique du moteur</text>
-<text x="20" y="78.4" fill="#f7f5ff" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│   │   └── engine.hpp</text>
-<text x="20" y="96.8" fill="#5ef6db" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│   └── src/</text>
-<text x="20" y="115.2" fill="#f7f5ff" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│       ├── engine.cpp</text>
-<text x="382" y="115.2" fill="#ffbd81" font-size="11.7" font-weight="500" >Coordination de l’application</text>
-<text x="20" y="133.6" fill="#5ef6db" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│       ├── core/</text>
-<text x="20" y="152" fill="#f7f5ff" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│       │   ├── clock.hpp</text>
-<text x="20" y="170.4" fill="#f7f5ff" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│       │   ├── clock.cpp</text>
-<text x="20" y="188.8" fill="#f7f5ff" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│       │   ├── frame_pacer.hpp</text>
-<text x="20" y="207.2" fill="#f7f5ff" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│       │   └── frame_pacer.cpp</text>
-<text x="20" y="225.6" fill="#5ef6db" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│       └── platform/</text>
-<text x="20" y="244" fill="#f7f5ff" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│           ├── window.hpp</text>
-<text x="382" y="244" fill="#ffbd81" font-size="11.7" font-weight="500" >Interface interne de la fenêtre</text>
-<text x="20" y="262.4" fill="#f7f5ff" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│           ├── window.cpp</text>
-<text x="20" y="280.8" fill="#5ef6db" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│           └── sdl/</text>
-<text x="20" y="299.2" fill="#f7f5ff" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│               ├── sdl_context.hpp</text>
-<text x="20" y="317.6" fill="#f7f5ff" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│               └── sdl_context.cpp</text>
-<text x="20" y="336" fill="#5ef6db" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">├── game/</text>
-<text x="20" y="354.4" fill="#f7f5ff" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│   └── main.cpp</text>
-<text x="382" y="354.4" fill="#ffbd81" font-size="11.7" font-weight="500" >Configuration et point d’entrée du jeu</text>
-<text x="20" y="372.8" fill="#5ef6db" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">├── docs/</text>
-<text x="20" y="391.2" fill="#f7f5ff" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│   ├── guide.fr.md</text>
-<text x="20" y="409.6" fill="#f7f5ff" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│   ├── guide.en.md</text>
-<text x="20" y="428" fill="#5ef6db" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│   └── assets/</text>
-<text x="20" y="446.4" fill="#f7f5ff" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│       ├── city_banner.png</text>
-<text x="382" y="446.4" fill="#ffbd81" font-size="11.7" font-weight="500" >Bannière du projet</text>
-<text x="20" y="464.8" fill="#5ef6db" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│       ├── panels/</text>
-<text x="382" y="464.8" fill="#ffbd81" font-size="11.7" font-weight="500" >Encarts du README</text>
-<text x="20" y="483.2" fill="#5ef6db" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│       └── headers/</text>
-<text x="382" y="483.2" fill="#ffbd81" font-size="11.7" font-weight="500" >Titres et badges du README</text>
-<text x="20" y="501.6" fill="#f7f5ff" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">├── CMakeLists.txt</text>
-<text x="20" y="520" fill="#f7f5ff" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">├── LICENSE</text>
-<text x="20" y="538.4" fill="#f7f5ff" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">├── README.md</text>
-<text x="20" y="556.8" fill="#f7f5ff" font-size="11.7" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">└── README.en.md</text>
+<text x="20" y="22.6" fill="#5ef6db" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">city/</text>
+<text x="20" y="41.0" fill="#5ef6db" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">├── engine/</text>
+<text x="20" y="59.4" fill="#5ef6db" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│   ├── include/engine/</text>
+<text x="382" y="59.4" fill="#ffbd81" font-size="10" font-weight="500" >Interface publique du moteur</text>
+<text x="20" y="77.9" fill="#f7f5ff" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│   │   └── engine.hpp</text>
+<text x="20" y="96.2" fill="#5ef6db" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│   └── src/</text>
+<text x="20" y="114.7" fill="#f7f5ff" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│       ├── engine.cpp</text>
+<text x="382" y="114.7" fill="#ffbd81" font-size="10" font-weight="500" >Coordination de l’application</text>
+<text x="20" y="133.1" fill="#5ef6db" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│       ├── core/</text>
+<text x="20" y="151.5" fill="#f7f5ff" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│       │   ├── clock.hpp</text>
+<text x="20" y="169.8" fill="#f7f5ff" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│       │   ├── clock.cpp</text>
+<text x="20" y="188.2" fill="#f7f5ff" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│       │   ├── frame_pacer.hpp</text>
+<text x="20" y="206.7" fill="#f7f5ff" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│       │   └── frame_pacer.cpp</text>
+<text x="20" y="225.1" fill="#5ef6db" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│       └── platform/</text>
+<text x="20" y="243.5" fill="#f7f5ff" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│           ├── window.hpp</text>
+<text x="382" y="243.5" fill="#ffbd81" font-size="10" font-weight="500" >Interface interne de la fenêtre</text>
+<text x="20" y="261.8" fill="#f7f5ff" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│           ├── window.cpp</text>
+<text x="20" y="280.2" fill="#5ef6db" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│           └── sdl/</text>
+<text x="20" y="298.6" fill="#f7f5ff" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│               ├── sdl_context.hpp</text>
+<text x="20" y="317.0" fill="#f7f5ff" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│               └── sdl_context.cpp</text>
+<text x="20" y="335.4" fill="#5ef6db" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">├── game/</text>
+<text x="20" y="353.8" fill="#f7f5ff" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│   └── main.cpp</text>
+<text x="382" y="353.8" fill="#ffbd81" font-size="10" font-weight="500" >Configuration et point d’entrée du jeu</text>
+<text x="20" y="372.2" fill="#5ef6db" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">├── docs/</text>
+<text x="20" y="390.6" fill="#f7f5ff" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│   ├── guide.fr.md</text>
+<text x="20" y="409.0" fill="#f7f5ff" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│   ├── guide.en.md</text>
+<text x="20" y="427.4" fill="#5ef6db" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│   └── assets/</text>
+<text x="20" y="445.8" fill="#f7f5ff" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│       ├── city_banner.png</text>
+<text x="382" y="445.8" fill="#ffbd81" font-size="10" font-weight="500" >Bannière du projet</text>
+<text x="20" y="464.2" fill="#5ef6db" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│       ├── panels/</text>
+<text x="382" y="464.2" fill="#ffbd81" font-size="10" font-weight="500" >Encarts du README</text>
+<text x="20" y="482.6" fill="#5ef6db" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">│       └── headers/</text>
+<text x="382" y="482.6" fill="#ffbd81" font-size="10" font-weight="500" >Titres et badges du README</text>
+<text x="20" y="501.0" fill="#f7f5ff" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">├── CMakeLists.txt</text>
+<text x="20" y="519.4" fill="#f7f5ff" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">├── LICENSE</text>
+<text x="20" y="537.9" fill="#f7f5ff" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">├── README.md</text>
+<text x="20" y="556.2" fill="#f7f5ff" font-size="10" font-weight="600" font-family="Menlo,Consolas,monospace" xml:space="preserve">└── README.en.md</text>
 </g>
 </svg>

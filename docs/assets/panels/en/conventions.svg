@@ -8,19 +8,19 @@
 <path transform="scale(1 .8)" d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
 <g font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
 <path transform="translate(16 14.4) scale(.8)" d="M8 6L1 14L8 22M20 6L27 14L20 22M17 3L11 25" fill="none" stroke="#ffbd81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="68" y="31.2" fill="#ffbd81" font-size="12.6" font-weight="800" >Naming</text>
-<text x="239" y="31.2" fill="#f5f2ff" font-size="12.2" font-weight="500" >snake_case for identifiers, source files and targets</text>
+<text x="68" y="30.6" fill="#ffbd81" font-size="11" font-weight="800" >Naming</text>
+<text x="239" y="30.4" fill="#f5f2ff" font-size="10" font-weight="500" >snake_case for identifiers, source files and targets</text>
 <path transform="scale(1 .8)" d="M22 64H698" stroke="#484265"/>
 <path transform="translate(16 65.6) scale(.8)" d="M14 7Q8 3 2 5V23Q8 21 14 25Q20 21 26 23V5Q20 3 14 7V25" fill="none" stroke="#ff82c3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="68" y="82.4" fill="#ff82c3" font-size="12.6" font-weight="800" >Languages</text>
-<text x="239" y="82.4" fill="#f5f2ff" font-size="12.2" font-weight="500" >English identifiers and French code comments</text>
+<text x="68" y="81.9" fill="#ff82c3" font-size="11" font-weight="800" >Languages</text>
+<text x="239" y="81.7" fill="#f5f2ff" font-size="10" font-weight="500" >English identifiers and French code comments</text>
 <path transform="scale(1 .8)" d="M22 128H698" stroke="#484265"/>
 <path transform="translate(16 116.8) scale(.8)" d="M16 1L4 16H13L11 27L24 11H15Z" fill="none" stroke="#c6a9ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="68" y="133.6" fill="#c6a9ff" font-size="12.6" font-weight="800" >C++20</text>
-<text x="239" y="133.6" fill="#f5f2ff" font-size="12.2" font-weight="500" >constexpr, designated initializers and [[nodiscard]]</text>
+<text x="68" y="133.0" fill="#c6a9ff" font-size="11" font-weight="800" >C++20</text>
+<text x="239" y="132.8" fill="#f5f2ff" font-size="10" font-weight="500" >constexpr, designated initializers and [[nodiscard]]</text>
 <path transform="scale(1 .8)" d="M22 192H698" stroke="#484265"/>
 <path transform="translate(16 168) scale(.8)" d="M14 2L25 6V12Q25 21 14 26Q3 21 3 12V6ZM9 13L13 17L20 10" fill="none" stroke="#5ef6db" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="68" y="184.8" fill="#5ef6db" font-size="12.6" font-weight="800" >RAII</text>
-<text x="239" y="184.8" fill="#f5f2ff" font-size="12.2" font-weight="500" >Native window ownership with std::unique_ptr</text>
+<text x="68" y="184.2" fill="#5ef6db" font-size="11" font-weight="800" >RAII</text>
+<text x="239" y="184.1" fill="#f5f2ff" font-size="10" font-weight="500" >Native window ownership with std::unique_ptr</text>
 </g>
 </svg>

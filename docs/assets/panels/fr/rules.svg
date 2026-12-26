@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="114.4" viewBox="0 0 720 114.4" role="img">
-<title>Conventions de code Limitez chaque contribution à un objectif précis. Indiquez comment vous avez vérifié la compilation ou le comportement du jeu. Gardez les deux README synchronisés. </title>
+<title>Conventions de code Limitez chaque contribution à un objectif et précisez comment vous avez vérifié le changement. Pour une modification de la boucle, indiquez par exemple le profil de compilation et le comportement observé. Si le fonctionnement change, mettez à jour les deux README.</title>
 <defs>
  <linearGradient id="bg" x2="1" y2="0.5"><stop stop-color="#16152f"/><stop offset="1" stop-color="#252046"/></linearGradient>
  <linearGradient id="edge"><stop stop-color="#ffbd81"/><stop offset="1" stop-color="#85ceff"/></linearGradient>
@@ -8,9 +8,9 @@
 <path transform="scale(1 .8)" d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
 <g font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
 <path transform="translate(16 13.6) scale(.8)" d="M8 6L1 14L8 22M20 6L27 14L20 22M17 3L11 25" fill="none" stroke="#ffbd81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="49" y="30.4" fill="#ffbd81" font-size="14.4" font-weight="850" font-style="italic">Conventions de code</text>
-<text x="18" y="55.2" fill="#f5f2ff" font-size="12.2" font-weight="500" >Limitez chaque contribution à un objectif précis. Indiquez comment vous</text>
-<text x="18" y="74.4" fill="#f5f2ff" font-size="12.2" font-weight="500" >avez vérifié la compilation ou le comportement du jeu. Gardez les deux</text>
-<text x="18" y="93.6" fill="#f5f2ff" font-size="12.2" font-weight="500" >README synchronisés.</text>
+<text x="49" y="29.9" fill="#ffbd81" font-size="13" font-weight="850" font-style="italic">Conventions de code</text>
+<text x="18" y="54.4" fill="#f5f2ff" font-size="10" font-weight="500" >Limitez chaque contribution à un objectif et précisez comment vous avez vérifié le changement.</text>
+<text x="18" y="73.7" fill="#f5f2ff" font-size="10" font-weight="500" >Pour une modification de la boucle, indiquez par exemple le profil de compilation et le comportement observé.</text>
+<text x="18" y="92.9" fill="#f5f2ff" font-size="10" font-weight="500" >Si le fonctionnement change, mettez à jour les deux README.</text>
 </g>
 </svg>

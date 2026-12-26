@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="394" viewBox="0 0 720 394" role="img">
+<title>One engine loop iteration</title>
+<desc>clock.tick() measures elapsed time. If process_events(window) reports a close request, the engine destroys the window and shuts down SDL. Otherwise it calls update(elapsed_time), then pacer.wait() before the next measurement.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="0.5"><stop stop-color="#16152f"/><stop offset="1" stop-color="#252046"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#5ef6db"/><stop offset="1" stop-color="#85ceff"/></linearGradient>
+</defs>
+<rect width="720" height="394" rx="10" fill="url(#bg)"/>
+<path transform="scale(1 .8)" d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
+<g font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
+<text x="22" y="29.9" text-anchor="start" font-size="13" font-weight="850" fill="#5ef6db">One engine loop iteration</text>
+<text x="696" y="29.6" text-anchor="end" font-size="11" font-weight="700" fill="#ffbd81">TARGET   /   30 Hz</text>
+<rect x="60" y="50" width="310" height="60" rx="10" stroke="#5ef6db" fill="#101128"/>
+<text x="215" y="72.5" text-anchor="middle" font-size="11" font-weight="700" fill="#5ef6db">clock.tick()</text>
+<text x="215" y="93.4" text-anchor="middle" font-size="10" font-weight="500" fill="#f5f2ff">Elapsed time in seconds</text>
+<rect x="60" y="138" width="310" height="60" rx="10" stroke="#c6a9ff" fill="#101128"/>
+<text x="215" y="160.6" text-anchor="middle" font-size="11" font-weight="700" fill="#c6a9ff">process_events(window)</text>
+<text x="215" y="181.3" text-anchor="middle" font-size="10" font-weight="500" fill="#f5f2ff">Read SDL events</text>
+<rect x="60" y="234" width="310" height="60" rx="10" stroke="#ff82c3" fill="#101128"/>
+<text x="215" y="256.6" text-anchor="middle" font-size="11" font-weight="700" fill="#ff82c3">update(elapsed_time)</text>
+<text x="215" y="277.2" text-anchor="middle" font-size="10" font-weight="500" fill="#f5f2ff">No simulation logic yet</text>
+<rect x="60" y="318" width="310" height="60" rx="10" stroke="#ffbd81" fill="#101128"/>
+<text x="215" y="340.6" text-anchor="middle" font-size="11" font-weight="700" fill="#ffbd81">pacer.wait()</text>
+<text x="215" y="361.2" text-anchor="middle" font-size="10" font-weight="500" fill="#f5f2ff">Wait if the next deadline is still ahead</text>
+<rect x="467" y="138" width="232" height="60" rx="10" stroke="#ff82c3" fill="#101128"/>
+<text x="583" y="160.6" text-anchor="middle" font-size="11" font-weight="700" fill="#ff82c3">Exit loop</text>
+<text x="583" y="181.3" text-anchor="middle" font-size="10" font-weight="500" fill="#f5f2ff">Destroy window, then quit SDL</text>
+<path d="M215 110V136m-5 -6 5 6 5 -6" fill="none" stroke="#5ef6db" stroke-width="2" stroke-linejoin="round"/>
+<path d="M215 198V232m-5 -6 5 6 5 -6" fill="none" stroke="#5ef6db" stroke-width="2" stroke-linejoin="round"/>
+<path d="M215 294V316m-5 -6 5 6 5 -6" fill="none" stroke="#ffbd81" stroke-width="2" stroke-linejoin="round"/>
+<path d="M370 168H465m-6 -5 6 5 -6 5" fill="none" stroke="#ff82c3" stroke-width="2" stroke-linejoin="round"/>
+<path d="M60 348H25V80H58m-6 -5 6 5 -6 5" fill="none" stroke="#5ef6db" stroke-width="2" stroke-linejoin="round"/>
+<text x="418" y="156.7" text-anchor="middle" font-size="11" font-weight="700" fill="#ff82c3">false</text>
+<text x="240" y="219.7" text-anchor="middle" font-size="11" font-weight="700" fill="#5ef6db">true</text>
+<text x="467" y="241.3" text-anchor="start" font-size="11" font-weight="700" fill="#5ef6db">Empty queue</text>
+<text x="467" y="262.3" text-anchor="start" font-size="11" font-weight="700" fill="#f5f2ff">Continue the loop.</text>
+<text x="467" y="307.3" text-anchor="start" font-size="11" font-weight="700" fill="#ff82c3">Close requested</text>
+<text x="467" y="328.3" text-anchor="start" font-size="11" font-weight="700" fill="#f5f2ff">Skip the update and the wait.</text>
+</g>
+</svg>

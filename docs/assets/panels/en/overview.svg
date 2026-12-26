@@ -8,15 +8,15 @@
 <path transform="scale(1 .8)" d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
 <g font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
 <path transform="translate(25 41)" d="M2 4H26V24H2ZM2 10H26M6 7H7M10 7H11" fill="none" stroke="#ff82c3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="68" y="32" fill="#ff82c3" font-size="11.7" font-weight="800" letter-spacing="1">WINDOW</text>
-<text x="68" y="60" fill="#fff" font-size="17.1" font-weight="900" font-style="italic">1280 × 720</text>
+<text x="68" y="31.8" fill="#ff82c3" font-size="11" font-weight="800" letter-spacing="1">WINDOW</text>
+<text x="68" y="58.6" fill="#fff" font-size="13" font-weight="900" font-style="italic">1280 × 720</text>
 <path transform="scale(1 .8)" d="M240 21v65" stroke="#50446a"/>
 <path transform="translate(265 41)" d="M14 2A12 12 0 1 1 13.99 2M14 7V14L20 17" fill="none" stroke="#5ef6db" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="308" y="32" fill="#5ef6db" font-size="11.7" font-weight="800" letter-spacing="1">LOOP TARGET</text>
-<text x="308" y="60" fill="#fff" font-size="17.1" font-weight="900" font-style="italic">30 Hz</text>
+<text x="308" y="31.8" fill="#5ef6db" font-size="11" font-weight="800" letter-spacing="1">LOOP TARGET</text>
+<text x="308" y="58.6" fill="#fff" font-size="13" font-weight="900" font-style="italic">30 Hz</text>
 <path transform="scale(1 .8)" d="M480 21v65" stroke="#50446a"/>
 <path transform="translate(505 41)" d="M1 15H7L11 5L17 23L21 15H27" fill="none" stroke="#ffbd81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="548" y="32" fill="#ffbd81" font-size="11.7" font-weight="800" letter-spacing="1">TARGET INTERVAL</text>
-<text x="548" y="60" fill="#fff" font-size="17.1" font-weight="900" font-style="italic">33.33 ms</text>
+<text x="548" y="31.8" fill="#ffbd81" font-size="11" font-weight="800" letter-spacing="1">TARGET INTERVAL</text>
+<text x="548" y="58.6" fill="#fff" font-size="13" font-weight="900" font-style="italic">33.33 ms</text>
 </g>
 </svg>
