@@ -2,8 +2,8 @@
 #define city_engine_hpp
 
 namespace engine {
-    /// Paramètres de la fenêtre.
-    /// Renseignez les trois champs avant d’appeler run().
+    /// Paramètres de la fenêtre et de la boucle moteur.
+    /// Renseignez tous les champs avant d’appeler run().
     struct engine_config {
         /// Titre de la fenêtre en UTF-8, terminé par '\0'. Par exemple, "City".
         /// engine_config ne copie que le pointeur.
@@ -13,6 +13,8 @@ namespace engine {
         int width {};
         /// Hauteur initiale de la fenêtre, au minimum 1.
         int height {};
+        /// Fréquence cible de la boucle moteur en hertz (Hz), au minimum 1.
+        int target_frequency {};
     };
 
     /// Ouvre la fenêtre et traite les événements jusqu’à sa fermeture.
