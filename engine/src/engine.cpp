@@ -28,7 +28,10 @@ namespace engine {
 
     bool run(const engine_config& engine_config) {
         try {
-            // Le contexte est créé en premier pour être détruit en dernier.
+            // Valide la fréquence avant d’initialiser SDL.
+            core::frame_pacer pacer {engine_config.target_frequency};
+
+            // Le contexte SDL est créé avant la fenêtre.
             // La fenêtre est ainsi libérée avant l’arrêt de SDL, même en cas d’exception.
             const platform::sdl_context sdl {};
 
@@ -38,7 +41,7 @@ namespace engine {
             };
 
             // Le temps de création de la fenêtre ne compte pas dans la première itération.
-            core::frame_pacer pacer {engine_config.target_frequency};
+            pacer.reset();
             core::clock clock {};
             bool running {true};
 

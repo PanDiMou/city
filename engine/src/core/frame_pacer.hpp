@@ -12,6 +12,9 @@ namespace engine::core {
         /// ou si l’intervalle demandé est trop court pour la résolution de l’horloge.
         explicit frame_pacer(int target_frequency);
 
+        /// Repart de l’instant présent pour exclure le temps d’initialisation.
+        void reset() noexcept;
+
         /// Attend la prochaine échéance, puis programme la suivante.
         /// Si l’échéance est déjà passée, poursuit l’exécution sans attendre.
         void wait();

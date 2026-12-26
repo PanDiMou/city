@@ -31,6 +31,10 @@ namespace engine::core {
         next_deadline_ {steady_clock::now() + frame_duration_} {
     }
 
+    void frame_pacer::reset() noexcept {
+        next_deadline_ = steady_clock::now() + frame_duration_;
+    }
+
     void frame_pacer::wait() {
         std::this_thread::sleep_until(next_deadline_);
 
