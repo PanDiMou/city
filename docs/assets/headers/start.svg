@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="68" viewBox="0 0 680 68" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="54.4" viewBox="0 0 680 54.4" role="img">
   <title>Démarrer City</title>
   <defs>
     <linearGradient id="neon"><stop stop-color="#ff74bc"/><stop offset="1" stop-color="#ffbf80"/></linearGradient>
   </defs>
-  <rect width="680" height="68" rx="12" fill="#15152f"/>
-  <path fill="url(#neon)" d="M12 0H91L69 68H12Q0 68 0 56V12Q0 0 12 0Z"/>
-  <text x="40" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="32" font-weight="bold" font-style="italic" fill="#16132e">01</text>
-  <g transform="translate(101 45) skewX(-10)" font-family="'Avenir Next','Arial Black',Arial,sans-serif" font-weight="900" font-size="27" letter-spacing="0.6">
-    <text x="1" y="2" fill="#ff74bc" opacity=".28">DÉMARRER CITY</text>
+  <rect width="680" height="54.4" rx="12" fill="#15152f"/>
+  <path transform="scale(1 .8)" fill="url(#neon)" d="M12 0H91L69 68H12Q0 68 0 56V12Q0 0 12 0Z"/>
+  <text x="40" y="36.8" text-anchor="middle" font-family="Georgia,serif" font-size="23.4" font-weight="bold" font-style="italic" fill="#16132e">01</text>
+  <g transform="translate(94 36) skewX(-10)" font-family="'Avenir Next','Arial Black',Arial,sans-serif" font-weight="900" font-size="19.8" letter-spacing="0.6">
+    <text x="1" y="1.6" fill="#ff74bc" opacity=".28">DÉMARRER CITY</text>
     <text fill="url(#neon)">DÉMARRER CITY</text>
   </g>
-  <path d="M614 48l10-28m4 28 10-28m4 28 10-28" stroke="#ffbf80" stroke-width="7"/>
+  <path transform="scale(1 .8)" d="M614 48l10-28m4 28 10-28m4 28 10-28" stroke="#ffbf80" stroke-width="7"/>
 </svg>

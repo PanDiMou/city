@@ -1,22 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="192" viewBox="0 0 720 192" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="153.6" viewBox="0 0 720 153.6" role="img">
 <title>Apple Clang — macOS SDK via Xcode or Command Line Tools · Build tools — CMake 4.2+   /   Ninja   /   Git · SDL 3.4.22 — Downloaded by CMake on first configuration</title>
 <defs>
  <linearGradient id="bg" x2="1" y2="0.5"><stop stop-color="#16152f"/><stop offset="1" stop-color="#252046"/></linearGradient>
  <linearGradient id="edge"><stop stop-color="#ff82c3"/><stop offset="1" stop-color="#ffbd81"/></linearGradient>
 </defs>
-<rect width="720" height="192" rx="14" fill="url(#bg)"/>
-<path d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
+<rect width="720" height="153.6" rx="10" fill="url(#bg)"/>
+<path transform="scale(1 .8)" d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
 <g font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
-<path transform="translate(22 18)" d="M14 1L26 8V21L14 27L2 21V8ZM2 8L14 15L26 8M14 15V27M8 5L20 11" fill="none" stroke="#ff82c3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="68" y="39" fill="#ff82c3" font-size="16" font-weight="800" >Apple Clang</text>
-<text x="239" y="39" fill="#f5f2ff" font-size="15.5" font-weight="500" >macOS SDK via Xcode or Command Line Tools</text>
-<path d="M22 64H698" stroke="#484265"/>
-<path transform="translate(22 82)" d="M3 6L11 14L3 22M14 22H25" fill="none" stroke="#ffbd81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="68" y="103" fill="#ffbd81" font-size="16" font-weight="800" >Build tools</text>
-<text x="239" y="103" fill="#f5f2ff" font-size="15.5" font-weight="500" >CMake 4.2+   /   Ninja   /   Git</text>
-<path d="M22 128H698" stroke="#484265"/>
-<path transform="translate(22 146)" d="M14 2V18M7 11L14 18L21 11M3 18V25H25V18" fill="none" stroke="#5ef6db" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="68" y="167" fill="#5ef6db" font-size="16" font-weight="800" >SDL 3.4.22</text>
-<text x="239" y="167" fill="#f5f2ff" font-size="15.5" font-weight="500" >Downloaded by CMake on first configuration</text>
+<path transform="translate(16 14.4) scale(.8)" d="M14 1L26 8V21L14 27L2 21V8ZM2 8L14 15L26 8M14 15V27M8 5L20 11" fill="none" stroke="#ff82c3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68" y="31.2" fill="#ff82c3" font-size="12.6" font-weight="800" >Apple Clang</text>
+<text x="239" y="31.2" fill="#f5f2ff" font-size="12.2" font-weight="500" >macOS SDK via Xcode or Command Line Tools</text>
+<path transform="scale(1 .8)" d="M22 64H698" stroke="#484265"/>
+<path transform="translate(16 65.6) scale(.8)" d="M3 6L11 14L3 22M14 22H25" fill="none" stroke="#ffbd81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68" y="82.4" fill="#ffbd81" font-size="12.6" font-weight="800" >Build tools</text>
+<text x="239" y="82.4" fill="#f5f2ff" font-size="12.2" font-weight="500" >CMake 4.2+   /   Ninja   /   Git</text>
+<path transform="scale(1 .8)" d="M22 128H698" stroke="#484265"/>
+<path transform="translate(16 116.8) scale(.8)" d="M14 2V18M7 11L14 18L21 11M3 18V25H25V18" fill="none" stroke="#5ef6db" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68" y="133.6" fill="#5ef6db" font-size="12.6" font-weight="800" >SDL 3.4.22</text>
+<text x="239" y="133.6" fill="#f5f2ff" font-size="12.2" font-weight="500" >Downloaded by CMake on first configuration</text>
 </g>
 </svg>
