@@ -5,11 +5,15 @@
 #include "platform/window.hpp"
 #include "platform/sdl/sdl_context.hpp"
 
+#include <chrono>
 #include <exception>
 #include <iostream>
 
 namespace engine {
     namespace {
+        /// Durée entre deux itérations, exprimée en secondes avec une partie fractionnaire.
+        using delta_time = std::chrono::duration<double>;
+
         /// Traite les événements disponibles sans bloquer la boucle moteur.
         /// Renvoie true quand la file est vide, ou false dès qu’une fermeture est demandée.
         [[nodiscard]] bool process_events(const platform::window& window) {
@@ -46,7 +50,8 @@ namespace engine {
             bool running {true};
 
             while (running) {
-                [[maybe_unused]] const auto delta_time {clock.tick()};
+                // Le premier appel mesure le temps écoulé depuis la création de l’horloge.
+                [[maybe_unused]] const delta_time elapsed_time {clock.tick()};
 
                 running = process_events(window);
 
