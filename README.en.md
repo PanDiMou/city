@@ -1,183 +1,88 @@
 <a name="city"></a>
 
-<p align="right">
-  <a href="README.md"><img src="docs/assets/headers/switch_fr.svg" alt="Français" width="146" height="36"></a>
-</p>
+<p align="right"><a href="README.md"><img src="docs/assets/headers/switch_fr.svg" alt="Français" width="146" height="36"></a></p>
 
-<p align="center">
-  <img src="docs/assets/city_banner.png" alt="City — From the streets to the source" width="100%">
-</p>
+<img src="docs/assets/city_banner.png" alt="City — From the streets to the source" width="100%">
 
-<p align="center">
-  <strong>🌴　City · An open-source C++20 application with its own engine　🌴</strong>
-</p>
+<a href="LICENSE"><img src="docs/assets/panels/en/intro.svg" alt="An open-source C++20 application with its own engine · C++20 · SDL 3.4.22 · CMake 4.2+ · Ninja · MIT" width="100%"></a>
 
-<p align="center">
-  <img src="docs/assets/headers/en/stack.svg" alt="C++20 · SDL 3.4.22 · CMake 4.2+ · Ninja · MIT License" width="510">
-</p>
+<p align="center"><a href="#getting-started"><img src="docs/assets/panels/en/nav_0.svg" alt="01  /  Start" width="24%"></a>
+<a href="#architecture"><img src="docs/assets/panels/en/nav_1.svg" alt="02  /  Architecture" width="24%"></a>
+<a href="#memory"><img src="docs/assets/panels/en/nav_2.svg" alt="03  /  Memory" width="24%"></a>
+<a href="#contributing"><img src="docs/assets/panels/en/nav_3.svg" alt="04  /  Contribute" width="24%"></a></p>
 
-<p align="center">
-  <a href="#getting-started">🔑 Getting started</a>　·
-  <a href="#architecture">🏙️ Architecture</a>　·
-  <a href="#memory">🔍 Memory</a>　·
-  <a href="#contributing">🤝 Contributing</a>
-</p>
+<img src="docs/assets/panels/en/overview.svg" alt="WINDOW 1280 × 720 · LOOP TARGET 30 Hz · TARGET INTERVAL 33.33 ms" width="100%">
 
----
-
-City opens a **1280 × 720** window and processes SDL3 events. Close the window or choose **Quit** to exit. Pressing <kbd>Esc</kbd> has no effect.
-
-<sub>🌅 The banner is AI-generated concept art. City currently displays an empty window.</sub>
+<a href="docs/guide.en.md"><img src="docs/assets/panels/en/welcome.svg" alt="The City window Close the window or choose Quit to exit City. Pressing Esc has no effect. The banner is AI-generated concept art. The application currently opens an empty window. Text guide  ↗" width="100%"></a>
 
 <a name="getting-started"></a>
 
-## ![01 · Getting started](docs/assets/headers/en/start.svg)
+<img src="docs/assets/headers/en/start.svg" alt="01 · Getting started" width="100%">
 
-### 🍎 Requirements for Macs with Apple silicon
+<img src="docs/assets/panels/en/mac.svg" alt="Mac with Apple silicon Install Xcode or the Command Line Tools. The first build configuration needs an internet connection to download SDL3. " width="100%">
 
-- **Apple Clang and the macOS SDK**, available with Xcode or the Command Line Tools.
-- **CMake 4.2 or later**, **Ninja**, and **Git**.
+<img src="docs/assets/panels/en/setup.svg" alt="Apple Clang — macOS SDK via Xcode or Command Line Tools · Build tools — CMake 4.2+   /   Ninja   /   Git · SDL 3.4.22 — Downloaded by CMake on first configuration" width="100%">
 
-The first time you configure the project, CMake downloads SDL 3.4.22. This step requires an internet connection.
+<img src="docs/assets/panels/en/ide.svg" alt="CLion 01   Open Open the repository folder in CLion. 02   Configure Select Apple Clang, CMake and Ninja. Wait for configuration to finish. 03   Run Choose the Debug profile and run the city target. " width="100%">
 
-### 🛠️ In CLion
+<a href="docs/guide.en.md#debug"><img src="docs/assets/panels/en/debug.svg" alt="Debug · cmake -S . -B build/debug -G Ninja -DCMAKE_BUILD_TYPE=Debug · cmake --build build/debug --target city · ./build/debug/city" width="100%"></a>
 
-1. Open the repository folder and select a toolchain with **Apple Clang**, **CMake**, and **Ninja**.
-2. Wait for CMake to download SDL3 and finish configuring the project.
-3. Choose the **Debug** profile and run the `city` target.
-
-### ⌨️ From the terminal
-
-Run these commands from the repository root with `cmake`, `ninja`, and `git` on your `PATH`.
-
-🟢 **Debug**　·　Development
-
-```sh
-cmake -S . -B build/debug -G Ninja -DCMAKE_BUILD_TYPE=Debug
-cmake --build build/debug --target city
-./build/debug/city
-```
-
-<details>
-<summary>🚀 <strong>Release</strong>　·　Optimized build</summary>
-
-```sh
-cmake -S . -B build/release -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build/release --target city
-./build/release/city
-```
-
-</details>
+<a href="docs/guide.en.md#release"><img src="docs/assets/panels/en/release.svg" alt="Release · cmake -S . -B build/release -G Ninja -DCMAKE_BUILD_TYPE=Release · cmake --build build/release --target city · ./build/release/city" width="100%"></a>
 
 <a name="architecture"></a>
 
-## ![02 · Engine architecture](docs/assets/headers/en/architecture.svg)
+<img src="docs/assets/headers/en/architecture.svg" alt="02 · Engine architecture" width="100%">
 
-The game configures the window and calls [`engine::run`](engine/src/engine.cpp). The engine manages SDL3 initialization, the event loop, and shutdown.
+<a href="engine/src/engine.cpp"><img src="docs/assets/panels/en/flow.svg" alt="The game calls engine::run to handle timing, the window and SDL3." width="100%"></a>
 
-```mermaid
-flowchart TD
-    city["city · main()"] --> engine["engine::run"]
-    engine --> window["window"]
-    engine --> context["sdl_context"]
-    window --> native["window::native_window"]
-    window -->|events| sdl["SDL3"]
-    native --> sdl
-    context --> sdl
+<a href="CMakeLists.txt"><img src="docs/assets/panels/en/targets.svg" alt="CMake targets city Executable that sets the window and loop settings. engine Static library exposing engine::run and handling SDL3 internally. city_options Interface target sharing compiler warnings and diagnostics without producing a binary. CMakeLists.txt  ↗" width="100%"></a>
 
-    classDef game fill:#73174b,stroke:#ff80b5,color:#fff
-    classDef core fill:#392875,stroke:#9db6ff,color:#fff
-    classDef platform fill:#07524e,stroke:#53dfcf,color:#fff
-    class city game
-    class engine,window,native,context core
-    class sdl platform
-```
+<a href="game/main.cpp"><img src="docs/assets/panels/en/rate.svg" alt="Loop timing With target_frequency = 30, each iteration has 33.33 ms, including event processing. The actual rate depends on system load and when the operating system wakes the thread. game/main.cpp  ↗" width="100%"></a>
 
-### ⚙️ [CMake](CMakeLists.txt) targets
-
-| Target | Type | Purpose |
-| :--- | :--- | :--- |
-| 🎮 `city` | Executable | Configures the window and starts the engine. |
-| ⚙️ `engine` | Static library | Exposes `engine::run` and handles SDL3 internally. |
-| 🎛️ `city_options` | Interface library | Shares compiler warnings and AddressSanitizer settings between `city` and `engine` without producing a binary. |
+<img src="docs/assets/panels/en/timing.svg" alt="Example at 30 Hz with 8 ms of work and 25.33 ms until the next deadline." width="100%">
 
 <details>
-<summary>🔄 <strong>From window creation to shutdown</strong></summary>
+<summary><img src="docs/assets/panels/en/steps.svg" alt="Engine lifecycle Configuration, startup, timing, events, pacing and shutdown. Expand  ↓" width="100%"></summary>
 
-1. **Configuration** — In [`game/main.cpp`](game/main.cpp), the game sets all three fields of [`engine::engine_config`](engine/include/engine/engine.hpp). The title must point to a null-terminated UTF-8 string that remains valid throughout the call. Width and height must both be positive.
-
-2. **Startup** — The game calls `engine::run` on the main thread and gives the engine exclusive use of SDL. The engine initializes the video subsystem, creates the window, and checks its ID.
-
-3. **Events** — `window::poll_event()` returns `window_event::close_requested` when SDL signals a request to close this window or quit the application. Other events return `window_event::ignored`. If the queue is empty, the method immediately returns `window_event::none`.
-
-4. **Shutdown** — The engine destroys the window before shutting down SDL. On normal exit, `engine::run` returns `true` and `main()` returns `EXIT_SUCCESS`. If the engine catches a standard exception, it writes a diagnostic to standard error and returns `false`. The game then exits with `EXIT_FAILURE`.
+<img src="docs/assets/panels/en/lifecycle.svg" alt="Six steps Configuration In game/main.cpp, the game sets all four fields of engine::engine_config. The title must point to a null-terminated UTF-8 string that remains valid throughout the call. Width and height must both be positive. The pacer rejects frequencies below 1 Hz or too high for the clock’s resolution. Startup The game calls engine::run on the main thread and gives the engine exclusive use of SDL. The engine initializes the video subsystem, creates the window, and checks its ID. Timing At the start of each iteration, clock::tick() uses std::chrono::steady_clock to measure the time since the previous call. The first interval starts after window creation. Events process_events() calls window::poll_event() until the queue is empty (none). It skips events marked ignored. A request to close the window or quit the application (close_requested) ends the loop without waiting for the next deadline. Pacing frame_pacer::wait() uses std::this_thread::sleep_until to wait for the next deadline without busy-waiting. If the following deadline has already passed, the pacer reschedules from the current time to avoid a burst of catch-up iterations. Shutdown The engine destroys the window before shutting down SDL. On normal exit, engine::run returns true and main() returns EXIT_SUCCESS. If the engine catches a standard exception, it writes a diagnostic to standard error and returns false. The game then exits with EXIT_FAILURE. " width="100%">
 
 </details>
 
-<details>
-<summary>📂 <strong>Project layout</strong></summary>
+<p align="center"><a href="engine/include/engine/engine.hpp"><img src="docs/assets/panels/en/config.svg" alt="engine.hpp" width="24%"></a>
+<a href="engine/src/core/clock.cpp"><img src="docs/assets/panels/en/clock.svg" alt="clock.cpp" width="24%"></a>
+<a href="engine/src/core/frame_pacer.cpp"><img src="docs/assets/panels/en/pacer.svg" alt="frame_pacer.cpp" width="24%"></a>
+<a href="engine/src/platform/window.cpp"><img src="docs/assets/panels/en/window.svg" alt="window.cpp" width="24%"></a></p>
 
-```text
-city/
-├── engine/
-│   ├── include/engine/         # Public engine API
-│   │   └── engine.hpp
-│   └── src/
-│       ├── engine.cpp          # Application lifecycle
-│       └── platform/
-│           ├── window.hpp      # Internal window API
-│           ├── window.cpp
-│           └── sdl/
-│               ├── sdl_context.hpp
-│               └── sdl_context.cpp
-├── game/
-│   └── main.cpp                # Game settings and entry point
-├── docs/assets/
-│   ├── city_banner.png         # Project banner
-│   └── headers/                # README headings and badges
-├── CMakeLists.txt
-├── LICENSE
-├── README.md
-└── README.en.md
-```
+<details>
+<summary><img src="docs/assets/panels/en/layout.svg" alt="Project layout" width="100%"></summary>
+
+<img src="docs/assets/panels/en/tree.svg" alt="city/ ├── engine/ │   ├── include/engine/         # Public engine API │   │   └── engine.hpp │   └── src/ │       ├── engine.cpp          # Application lifecycle │       ├── core/ │       │   ├── clock.hpp │       │   ├── clock.cpp │       │   ├── frame_pacer.hpp │       │   └── frame_pacer.cpp │       └── platform/ │           ├── window.hpp      # Internal window API │           ├── window.cpp │           └── sdl/ │               ├── sdl_context.hpp │               └── sdl_context.cpp ├── game/ │   └── main.cpp                # Game settings and entry point ├── docs/ │   ├── guide.fr.md │   ├── guide.en.md │   └── assets/ │       ├── city_banner.png         # Project banner │       ├── panels/                 # README panels │       └── headers/                # README headings and badges ├── CMakeLists.txt ├── LICENSE ├── README.md └── README.en.md" width="100%">
 
 </details>
 
 <a name="memory"></a>
 
-## ![03 · Memory diagnostics](docs/assets/headers/en/memory.svg)
+<img src="docs/assets/headers/en/memory.svg" alt="03 · Memory diagnostics" width="100%">
 
-**AddressSanitizer** detects memory errors such as out-of-bounds access and use after free.
+<img src="docs/assets/panels/en/asan.svg" alt="AddressSanitizer ASan detects memory errors such as out-of-bounds access and use after free. " width="100%">
 
-| Configuration | Default behavior |
-| :--- | :--- |
-| Debug · Apple Clang, GCC, or Clang using GCC-style flags | AddressSanitizer enabled |
-| Debug · MSVC or clang-cl | `/W4` warnings, AddressSanitizer disabled |
-| Release · All compilers | AddressSanitizer disabled regardless of the option |
+<img src="docs/assets/panels/en/diagnostics.svg" alt="Debug · ASan — Enabled by default with Apple Clang, GCC and Clang¹ · Debug · MSVC — MSVC and clang-cl use /W4 without ASan · Release — ASan disabled for all compilers" width="100%">
 
-To change the **Debug** setting, add one of these options to your CMake configuration command or CLion profile, then rebuild.
-
-- `-DCITY_ENABLE_ASAN=OFF` disables AddressSanitizer.
-- `-DCITY_ENABLE_ASAN=ON` enables it again on supported compilers.
-
-CMake caches your choice in the build directory.
+<a href="docs/guide.en.md#asan"><img src="docs/assets/panels/en/flags.svg" alt="Debug settings ¹ ASan options apply to compilers that accept GCC-style flags. Add an option to the CLion profile or CMake configuration and rebuild. CMake caches your choice. Disable -DCITY_ENABLE_ASAN=OFF Enable -DCITY_ENABLE_ASAN=ON Copyable options  ↗" width="100%"></a>
 
 <a name="contributing"></a>
 
-## ![04 · Contributing](docs/assets/headers/en/contribute.svg)
+<img src="docs/assets/headers/en/contribute.svg" alt="04 · Contributing" width="100%">
 
-Keep each contribution focused on one goal. Where relevant, explain how you verified the build or the application's behavior.
+<img src="docs/assets/panels/en/rules.svg" alt="Coding conventions Keep each contribution focused on one goal. Explain how you verified the build or the behavior of the game. Keep both READMEs in sync. " width="100%">
 
-### ✍️ Coding conventions
+<img src="docs/assets/panels/en/conventions.svg" alt="Naming — snake_case for identifiers, source files and targets · Languages — English identifiers and French code comments · C++20 — constexpr, designated initializers and [[nodiscard]] · RAII — Native window ownership with std::unique_ptr" width="100%">
 
-- 🏷️ **Naming** — Use `snake_case` for C++ identifiers, source files, and CMake targets.
-- 💬 **Language** — Use English for identifiers and French for code comments. Keep both versions of the README in sync.
-- 🧰 **C++20** — The game uses `constexpr` and designated initializers for the window settings. `[[nodiscard]]` marks return values that callers should check.
-- 🛡️ **Resource management (RAII)** — Neither `window` nor `sdl_context` can be copied or moved. The private `window::native_window` class manages the SDL window with `std::unique_ptr`.
+<img src="docs/assets/panels/en/ownership.svg" alt="Configuration and resources In game/main.cpp, the configuration uses constexpr and designated initializers. Neither window nor sdl_context can be copied or moved. " width="100%">
 
----
+<img src="docs/assets/panels/en/signature.svg" alt="From the streets to the source." width="100%">
 
-<p align="center">
-  <strong>🌴　From the streets to the source.　🌊</strong><br>
-  <sub>Created by <a href="https://github.com/PanDiMou"><strong>PanDiMou</strong></a>　·　<a href="LICENSE">MIT License</a>　·　<a href="#city">Back to top ↑</a></sub>
-</p>
+<p align="center"><a href="https://github.com/PanDiMou"><img src="docs/assets/panels/en/author.svg" alt="PanDiMou" width="24%"></a>
+<a href="LICENSE"><img src="docs/assets/panels/en/license.svg" alt="MIT License" width="24%"></a>
+<a href="docs/guide.en.md"><img src="docs/assets/panels/en/guide.svg" alt="Text guide" width="24%"></a>
+<a href="#city"><img src="docs/assets/panels/en/top.svg" alt="Back to top ↑" width="24%"></a></p>

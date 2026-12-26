@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="174" viewBox="0 0 720 174" role="img">
+<title>La fenêtre de City Fermez la fenêtre ou choisissez Quitter pour arrêter City. La touche Échap reste sans effet. La bannière est une illustration créée par IA. La scène représentée ne figure pas dans la fenêtre. Guide en texte  ↗</title>
+<defs>
+ <linearGradient id="bg" x2="1" y2="0.5"><stop stop-color="#16152f"/><stop offset="1" stop-color="#252046"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#ff82c3"/><stop offset="1" stop-color="#85ceff"/></linearGradient>
+</defs>
+<rect width="720" height="174" rx="14" fill="url(#bg)"/>
+<path d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
+<g font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
+<path transform="translate(22 17)" d="M2 4H26V24H2ZM2 10H26M6 7H7M10 7H11" fill="none" stroke="#ff82c3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="38" fill="#ff82c3" font-size="19" font-weight="850" font-style="italic">La fenêtre de City</text>
+<text x="695" y="37" fill="#ff82c3" font-size="14" font-weight="700" text-anchor="end">Guide en texte  ↗</text>
+<text x="24" y="69" fill="#f5f2ff" font-size="15.5" font-weight="500" >Fermez la fenêtre ou choisissez Quitter pour arrêter City. La touche</text>
+<text x="24" y="93" fill="#f5f2ff" font-size="15.5" font-weight="500" >Échap reste sans effet.</text>
+<text x="24" y="124" fill="#f5f2ff" font-size="15.5" font-weight="500" >La bannière est une illustration créée par IA. La scène représentée ne</text>
+<text x="24" y="148" fill="#f5f2ff" font-size="15.5" font-weight="500" >figure pas dans la fenêtre.</text>
+</g>
+</svg>

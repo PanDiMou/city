@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="898" viewBox="0 0 720 898" role="img">
+<title>Les six étapes Configuration Dans game/main.cpp, le jeu renseigne les quatre champs de engine::engine_config. Le titre doit pointer vers une chaîne UTF-8 terminée par un caractère nul et valide pendant tout l’appel. La largeur et la hauteur doivent être strictement positives. Le régulateur rejette toute fréquence inférieure à 1 Hz ou trop élevée pour la résolution de l’horloge. Démarrage Le jeu appelle engine::run sur le fil d’exécution principal et laisse au moteur l’usage exclusif de SDL. Le moteur initialise la vidéo, crée la fenêtre et vérifie son identifiant. Mesure du temps Au début de chaque itération, clock::tick() mesure la durée écoulée depuis l’appel précédent avec std::chrono::steady_clock. La première mesure commence après la création de la fenêtre. Événements process_events() appelle window::poll_event() jusqu’à ce que la file soit vide (none). Il passe à l’événement suivant si le résultat vaut ignored. Dès qu’une demande de fermeture de la fenêtre ou de l’application est détectée (close_requested), la boucle se termine sans attendre la prochaine échéance. Régulation frame_pacer::wait() utilise std::this_thread::sleep_until pour attendre la prochaine échéance sans attente active. Si l’échéance suivante est déjà dépassée, le régulateur repart de l’heure courante pour éviter d’enchaîner les itérations en retard. Arrêt Le moteur détruit la fenêtre avant d’arrêter SDL. Après une fermeture normale, engine::run renvoie true et main() renvoie EXIT_SUCCESS. En cas d’exception standard, le moteur écrit un diagnostic sur la sortie d’erreur standard et renvoie false. Le jeu se termine alors avec EXIT_FAILURE. </title>
+<defs>
+ <linearGradient id="bg" x2="1" y2="0.5"><stop stop-color="#16152f"/><stop offset="1" stop-color="#252046"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#5ef6db"/><stop offset="1" stop-color="#85ceff"/></linearGradient>
+</defs>
+<rect width="720" height="898" rx="14" fill="url(#bg)"/>
+<path d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
+<g font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
+<path transform="translate(22 17)" d="M1 15H7L11 5L17 23L21 15H27" fill="none" stroke="#5ef6db" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="38" fill="#5ef6db" font-size="19" font-weight="850" font-style="italic">Les six étapes</text>
+<text x="24" y="69" fill="#5ef6db" font-size="15.5" font-weight="800" >Configuration</text>
+<text x="186" y="69" fill="#f5f2ff" font-size="15.5" font-weight="500" >Dans game/main.cpp, le jeu renseigne les quatre champs</text>
+<text x="186" y="93" fill="#f5f2ff" font-size="15.5" font-weight="500" >de engine::engine_config. Le titre doit pointer vers</text>
+<text x="186" y="117" fill="#f5f2ff" font-size="15.5" font-weight="500" >une chaîne UTF-8 terminée par un caractère nul et</text>
+<text x="186" y="141" fill="#f5f2ff" font-size="15.5" font-weight="500" >valide pendant tout l’appel. La largeur et la hauteur</text>
+<text x="186" y="165" fill="#f5f2ff" font-size="15.5" font-weight="500" >doivent être strictement positives. Le régulateur</text>
+<text x="186" y="189" fill="#f5f2ff" font-size="15.5" font-weight="500" >rejette toute fréquence inférieure à 1 Hz ou trop</text>
+<text x="186" y="213" fill="#f5f2ff" font-size="15.5" font-weight="500" >élevée pour la résolution de l’horloge.</text>
+<text x="24" y="244" fill="#5ef6db" font-size="15.5" font-weight="800" >Démarrage</text>
+<text x="186" y="244" fill="#f5f2ff" font-size="15.5" font-weight="500" >Le jeu appelle engine::run sur le fil d’exécution</text>
+<text x="186" y="268" fill="#f5f2ff" font-size="15.5" font-weight="500" >principal et laisse au moteur l’usage exclusif de SDL.</text>
+<text x="186" y="292" fill="#f5f2ff" font-size="15.5" font-weight="500" >Le moteur initialise la vidéo, crée la fenêtre et</text>
+<text x="186" y="316" fill="#f5f2ff" font-size="15.5" font-weight="500" >vérifie son identifiant.</text>
+<text x="24" y="347" fill="#5ef6db" font-size="15.5" font-weight="800" >Mesure du temps</text>
+<text x="186" y="347" fill="#f5f2ff" font-size="15.5" font-weight="500" >Au début de chaque itération, clock::tick() mesure la</text>
+<text x="186" y="371" fill="#f5f2ff" font-size="15.5" font-weight="500" >durée écoulée depuis l’appel précédent avec</text>
+<text x="186" y="395" fill="#f5f2ff" font-size="15.5" font-weight="500" >std::chrono::steady_clock. La première mesure commence</text>
+<text x="186" y="419" fill="#f5f2ff" font-size="15.5" font-weight="500" >après la création de la fenêtre.</text>
+<text x="24" y="450" fill="#5ef6db" font-size="15.5" font-weight="800" >Événements</text>
+<text x="186" y="450" fill="#f5f2ff" font-size="15.5" font-weight="500" >process_events() appelle window::poll_event() jusqu’à</text>
+<text x="186" y="474" fill="#f5f2ff" font-size="15.5" font-weight="500" >ce que la file soit vide (none). Il passe à</text>
+<text x="186" y="498" fill="#f5f2ff" font-size="15.5" font-weight="500" >l’événement suivant si le résultat vaut ignored. Dès</text>
+<text x="186" y="522" fill="#f5f2ff" font-size="15.5" font-weight="500" >qu’une demande de fermeture de la fenêtre ou de</text>
+<text x="186" y="546" fill="#f5f2ff" font-size="15.5" font-weight="500" >l’application est détectée (close_requested), la</text>
+<text x="186" y="570" fill="#f5f2ff" font-size="15.5" font-weight="500" >boucle se termine sans attendre la prochaine échéance.</text>
+<text x="24" y="601" fill="#5ef6db" font-size="15.5" font-weight="800" >Régulation</text>
+<text x="186" y="601" fill="#f5f2ff" font-size="15.5" font-weight="500" >frame_pacer::wait() utilise</text>
+<text x="186" y="625" fill="#f5f2ff" font-size="15.5" font-weight="500" >std::this_thread::sleep_until pour attendre la</text>
+<text x="186" y="649" fill="#f5f2ff" font-size="15.5" font-weight="500" >prochaine échéance sans attente active. Si l’échéance</text>
+<text x="186" y="673" fill="#f5f2ff" font-size="15.5" font-weight="500" >suivante est déjà dépassée, le régulateur repart de</text>
+<text x="186" y="697" fill="#f5f2ff" font-size="15.5" font-weight="500" >l’heure courante pour éviter d’enchaîner les</text>
+<text x="186" y="721" fill="#f5f2ff" font-size="15.5" font-weight="500" >itérations en retard.</text>
+<text x="24" y="752" fill="#5ef6db" font-size="15.5" font-weight="800" >Arrêt</text>
+<text x="186" y="752" fill="#f5f2ff" font-size="15.5" font-weight="500" >Le moteur détruit la fenêtre avant d’arrêter SDL.</text>
+<text x="186" y="776" fill="#f5f2ff" font-size="15.5" font-weight="500" >Après une fermeture normale, engine::run renvoie true</text>
+<text x="186" y="800" fill="#f5f2ff" font-size="15.5" font-weight="500" >et main() renvoie EXIT_SUCCESS. En cas d’exception</text>
+<text x="186" y="824" fill="#f5f2ff" font-size="15.5" font-weight="500" >standard, le moteur écrit un diagnostic sur la sortie</text>
+<text x="186" y="848" fill="#f5f2ff" font-size="15.5" font-weight="500" >d’erreur standard et renvoie false. Le jeu se termine</text>
+<text x="186" y="872" fill="#f5f2ff" font-size="15.5" font-weight="500" >alors avec EXIT_FAILURE.</text>
+</g>
+</svg>

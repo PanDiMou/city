@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="119" viewBox="0 0 720 119" role="img">
+<title>Mac with Apple silicon Install Xcode or the Command Line Tools. The first build configuration needs an internet connection to download SDL3. </title>
+<defs>
+ <linearGradient id="bg" x2="1" y2="0.5"><stop stop-color="#16152f"/><stop offset="1" stop-color="#252046"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#ff82c3"/><stop offset="1" stop-color="#85ceff"/></linearGradient>
+</defs>
+<rect width="720" height="119" rx="14" fill="url(#bg)"/>
+<path d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
+<g font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
+<path transform="translate(22 17)" d="M14 2V18M7 11L14 18L21 11M3 18V25H25V18" fill="none" stroke="#ff82c3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="38" fill="#ff82c3" font-size="19" font-weight="850" font-style="italic">Mac with Apple silicon</text>
+<text x="24" y="69" fill="#f5f2ff" font-size="15.5" font-weight="500" >Install Xcode or the Command Line Tools. The first build configuration</text>
+<text x="24" y="93" fill="#f5f2ff" font-size="15.5" font-weight="500" >needs an internet connection to download SDL3.</text>
+</g>
+</svg>

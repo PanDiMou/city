@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="205" viewBox="0 0 720 205" role="img">
+<title>CMake targets city Executable that sets the window and loop settings. engine Static library exposing engine::run and handling SDL3 internally. city_options Interface target sharing compiler warnings and diagnostics without producing a binary. CMakeLists.txt  ↗</title>
+<defs>
+ <linearGradient id="bg" x2="1" y2="0.5"><stop stop-color="#16152f"/><stop offset="1" stop-color="#252046"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#5ef6db"/><stop offset="1" stop-color="#85ceff"/></linearGradient>
+</defs>
+<rect width="720" height="205" rx="14" fill="url(#bg)"/>
+<path d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
+<g font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
+<path transform="translate(22 17)" d="M14 1L26 8V21L14 27L2 21V8ZM2 8L14 15L26 8M14 15V27M8 5L20 11" fill="none" stroke="#5ef6db" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="38" fill="#5ef6db" font-size="19" font-weight="850" font-style="italic">CMake targets</text>
+<text x="695" y="37" fill="#5ef6db" font-size="14" font-weight="700" text-anchor="end">CMakeLists.txt  ↗</text>
+<text x="24" y="69" fill="#5ef6db" font-size="15.5" font-weight="800" >city</text>
+<text x="186" y="69" fill="#f5f2ff" font-size="15.5" font-weight="500" >Executable that sets the window and loop settings.</text>
+<text x="24" y="100" fill="#5ef6db" font-size="15.5" font-weight="800" >engine</text>
+<text x="186" y="100" fill="#f5f2ff" font-size="15.5" font-weight="500" >Static library exposing engine::run and handling SDL3</text>
+<text x="186" y="124" fill="#f5f2ff" font-size="15.5" font-weight="500" >internally.</text>
+<text x="24" y="155" fill="#5ef6db" font-size="15.5" font-weight="800" >city_options</text>
+<text x="186" y="155" fill="#f5f2ff" font-size="15.5" font-weight="500" >Interface target sharing compiler warnings and</text>
+<text x="186" y="179" fill="#f5f2ff" font-size="15.5" font-weight="500" >diagnostics without producing a binary.</text>
+</g>
+</svg>

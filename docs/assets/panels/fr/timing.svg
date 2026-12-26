@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="122" viewBox="0 0 720 122" role="img">
+<title>Exemple à 30 Hz avec 8 ms de travail et 25,33 ms avant la prochaine échéance.</title>
+<defs>
+ <linearGradient id="bg" x2="1" y2="0.5"><stop stop-color="#16152f"/><stop offset="1" stop-color="#252046"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#5ef6db"/><stop offset="1" stop-color="#85ceff"/></linearGradient>
+</defs>
+<rect width="720" height="122" rx="14" fill="url(#bg)"/>
+<path d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
+<g font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
+<text x="24" y="36" fill="#5ef6db" font-size="15.5" font-weight="850" letter-spacing="1">UNE ITÉRATION À 30 Hz</text>
+<text x="695" y="36" fill="#85ceff" font-size="15.5" font-weight="700" text-anchor="end">Exemple · 33,33 ms</text>
+<rect x="24" y="52" width="161" height="19" rx="5" fill="#ff85c2"/>
+<rect x="189" y="52" width="507" height="19" rx="5" fill="url(#edge)"/>
+<text x="24" y="100" fill="#ff82c3" font-size="15.5" font-weight="800" >8 ms de travail</text>
+<text x="210" y="100" fill="#5ef6db" font-size="15.5" font-weight="700" >25,33 ms disponibles pour l’attente</text>
+<text x="695" y="100" fill="#85ceff" font-size="14.5" font-weight="700" text-anchor="end">Échéance</text>
+</g>
+</svg>

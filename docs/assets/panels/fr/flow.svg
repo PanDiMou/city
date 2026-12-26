@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="368" viewBox="0 0 720 368" role="img">
+<title>Le jeu appelle engine::run qui gère le temps, la fenêtre et SDL3.</title>
+<defs>
+ <linearGradient id="bg" x2="1" y2="0.5"><stop stop-color="#16152f"/><stop offset="1" stop-color="#252046"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#5ef6db"/><stop offset="1" stop-color="#85ceff"/></linearGradient>
+</defs>
+<rect width="720" height="368" rx="14" fill="url(#bg)"/>
+<path d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
+<g font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
+<text x="24" y="35" fill="#5ef6db" font-size="19" font-weight="800" font-style="italic">Du jeu à SDL3</text>
+<text x="694" y="34" fill="#5ef6db" font-size="14" font-weight="700" text-anchor="end">engine.cpp  ↗</text>
+<path d="M360 92V112" fill="none" stroke="#8286b2" stroke-width="2"/>
+<path d="M360 154V171H94V192M360 171H628V192M265 171V192M453 171V192" fill="none" stroke="#8286b2" stroke-width="2"/>
+<path d="M453 234V251M389 234V327H452M628 234V327H590M509 293V306" fill="none" stroke="#8286b2" stroke-width="2"/>
+<rect x="258" y="50" width="204" height="42" rx="10" stroke="#ff82c3" fill="#15152f" stroke-width="2"/>
+<text x="360.0" y="76" fill="#ff82c3" font-size="14" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">city · main()</text>
+<rect x="258" y="112" width="204" height="42" rx="10" stroke="#c6a9ff" fill="#15152f" stroke-width="2"/>
+<text x="360.0" y="138" fill="#c6a9ff" font-size="14" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">engine::run</text>
+<rect x="14" y="192" width="160" height="42" rx="10" stroke="#ffbd81" fill="#15152f" stroke-width="2"/>
+<text x="94.0" y="218" fill="#ffbd81" font-size="14" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">core::clock</text>
+<rect x="184" y="192" width="175" height="42" rx="10" stroke="#ffbd81" fill="#15152f" stroke-width="2"/>
+<text x="271.5" y="218" fill="#ffbd81" font-size="14" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">core::frame_pacer</text>
+<rect x="369" y="192" width="158" height="42" rx="10" stroke="#c6a9ff" fill="#15152f" stroke-width="2"/>
+<text x="448.0" y="218" fill="#c6a9ff" font-size="14" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">window</text>
+<rect x="537" y="192" width="169" height="42" rx="10" stroke="#c6a9ff" fill="#15152f" stroke-width="2"/>
+<text x="621.5" y="218" fill="#c6a9ff" font-size="14" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">sdl_context</text>
+<rect x="406" y="251" width="206" height="42" rx="10" stroke="#c6a9ff" fill="#15152f" stroke-width="2"/>
+<text x="509.0" y="277" fill="#c6a9ff" font-size="14" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">window::native_window</text>
+<rect x="452" y="306" width="138" height="42" rx="10" stroke="#5ef6db" fill="#15152f" stroke-width="2"/>
+<text x="521.0" y="332" fill="#5ef6db" font-size="14" font-weight="700" font-family="Menlo,Consolas,monospace" text-anchor="middle">SDL3</text>
+</g>
+</svg>

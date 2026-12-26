@@ -5,8 +5,8 @@
   </defs>
   <rect width="680" height="68" rx="12" fill="#15152f"/>
   <path fill="url(#neon)" d="M12 0H91L69 68H12Q0 68 0 56V12Q0 0 12 0Z"/>
-  <text x="40" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="36" font-weight="bold" font-style="italic" fill="#16132e">02</text>
-  <g transform="translate(101 45) skewX(-10)" font-family="'Avenir Next','Arial Black',Arial,sans-serif" font-weight="900" font-size="30" letter-spacing="0.6">
+  <text x="40" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="32" font-weight="bold" font-style="italic" fill="#16132e">02</text>
+  <g transform="translate(101 45) skewX(-10)" font-family="'Avenir Next','Arial Black',Arial,sans-serif" font-weight="900" font-size="27" letter-spacing="0.6">
     <text x="1" y="2" fill="#54f6d8" opacity=".28">ENGINE ARCHITECTURE</text>
     <text fill="url(#neon)">ENGINE ARCHITECTURE</text>
   </g>

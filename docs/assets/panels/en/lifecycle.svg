@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="826" viewBox="0 0 720 826" role="img">
+<title>Six steps Configuration In game/main.cpp, the game sets all four fields of engine::engine_config. The title must point to a null-terminated UTF-8 string that remains valid throughout the call. Width and height must both be positive. The pacer rejects frequencies below 1 Hz or too high for the clock’s resolution. Startup The game calls engine::run on the main thread and gives the engine exclusive use of SDL. The engine initializes the video subsystem, creates the window, and checks its ID. Timing At the start of each iteration, clock::tick() uses std::chrono::steady_clock to measure the time since the previous call. The first interval starts after window creation. Events process_events() calls window::poll_event() until the queue is empty (none). It skips events marked ignored. A request to close the window or quit the application (close_requested) ends the loop without waiting for the next deadline. Pacing frame_pacer::wait() uses std::this_thread::sleep_until to wait for the next deadline without busy-waiting. If the following deadline has already passed, the pacer reschedules from the current time to avoid a burst of catch-up iterations. Shutdown The engine destroys the window before shutting down SDL. On normal exit, engine::run returns true and main() returns EXIT_SUCCESS. If the engine catches a standard exception, it writes a diagnostic to standard error and returns false. The game then exits with EXIT_FAILURE. </title>
+<defs>
+ <linearGradient id="bg" x2="1" y2="0.5"><stop stop-color="#16152f"/><stop offset="1" stop-color="#252046"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#5ef6db"/><stop offset="1" stop-color="#85ceff"/></linearGradient>
+</defs>
+<rect width="720" height="826" rx="14" fill="url(#bg)"/>
+<path d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
+<g font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
+<path transform="translate(22 17)" d="M1 15H7L11 5L17 23L21 15H27" fill="none" stroke="#5ef6db" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="38" fill="#5ef6db" font-size="19" font-weight="850" font-style="italic">Six steps</text>
+<text x="24" y="69" fill="#5ef6db" font-size="15.5" font-weight="800" >Configuration</text>
+<text x="186" y="69" fill="#f5f2ff" font-size="15.5" font-weight="500" >In game/main.cpp, the game sets all four fields of</text>
+<text x="186" y="93" fill="#f5f2ff" font-size="15.5" font-weight="500" >engine::engine_config. The title must point to a</text>
+<text x="186" y="117" fill="#f5f2ff" font-size="15.5" font-weight="500" >null-terminated UTF-8 string that remains valid</text>
+<text x="186" y="141" fill="#f5f2ff" font-size="15.5" font-weight="500" >throughout the call. Width and height must both be</text>
+<text x="186" y="165" fill="#f5f2ff" font-size="15.5" font-weight="500" >positive. The pacer rejects frequencies below 1 Hz or</text>
+<text x="186" y="189" fill="#f5f2ff" font-size="15.5" font-weight="500" >too high for the clock’s resolution.</text>
+<text x="24" y="220" fill="#5ef6db" font-size="15.5" font-weight="800" >Startup</text>
+<text x="186" y="220" fill="#f5f2ff" font-size="15.5" font-weight="500" >The game calls engine::run on the main thread and</text>
+<text x="186" y="244" fill="#f5f2ff" font-size="15.5" font-weight="500" >gives the engine exclusive use of SDL. The engine</text>
+<text x="186" y="268" fill="#f5f2ff" font-size="15.5" font-weight="500" >initializes the video subsystem, creates the window,</text>
+<text x="186" y="292" fill="#f5f2ff" font-size="15.5" font-weight="500" >and checks its ID.</text>
+<text x="24" y="323" fill="#5ef6db" font-size="15.5" font-weight="800" >Timing</text>
+<text x="186" y="323" fill="#f5f2ff" font-size="15.5" font-weight="500" >At the start of each iteration, clock::tick() uses</text>
+<text x="186" y="347" fill="#f5f2ff" font-size="15.5" font-weight="500" >std::chrono::steady_clock to measure the time since</text>
+<text x="186" y="371" fill="#f5f2ff" font-size="15.5" font-weight="500" >the previous call. The first interval starts after</text>
+<text x="186" y="395" fill="#f5f2ff" font-size="15.5" font-weight="500" >window creation.</text>
+<text x="24" y="426" fill="#5ef6db" font-size="15.5" font-weight="800" >Events</text>
+<text x="186" y="426" fill="#f5f2ff" font-size="15.5" font-weight="500" >process_events() calls window::poll_event() until the</text>
+<text x="186" y="450" fill="#f5f2ff" font-size="15.5" font-weight="500" >queue is empty (none). It skips events marked ignored.</text>
+<text x="186" y="474" fill="#f5f2ff" font-size="15.5" font-weight="500" >A request to close the window or quit the application</text>
+<text x="186" y="498" fill="#f5f2ff" font-size="15.5" font-weight="500" >(close_requested) ends the loop without waiting for</text>
+<text x="186" y="522" fill="#f5f2ff" font-size="15.5" font-weight="500" >the next deadline.</text>
+<text x="24" y="553" fill="#5ef6db" font-size="15.5" font-weight="800" >Pacing</text>
+<text x="186" y="553" fill="#f5f2ff" font-size="15.5" font-weight="500" >frame_pacer::wait() uses std::this_thread::sleep_until</text>
+<text x="186" y="577" fill="#f5f2ff" font-size="15.5" font-weight="500" >to wait for the next deadline without busy-waiting. If</text>
+<text x="186" y="601" fill="#f5f2ff" font-size="15.5" font-weight="500" >the following deadline has already passed, the pacer</text>
+<text x="186" y="625" fill="#f5f2ff" font-size="15.5" font-weight="500" >reschedules from the current time to avoid a burst of</text>
+<text x="186" y="649" fill="#f5f2ff" font-size="15.5" font-weight="500" >catch-up iterations.</text>
+<text x="24" y="680" fill="#5ef6db" font-size="15.5" font-weight="800" >Shutdown</text>
+<text x="186" y="680" fill="#f5f2ff" font-size="15.5" font-weight="500" >The engine destroys the window before shutting down</text>
+<text x="186" y="704" fill="#f5f2ff" font-size="15.5" font-weight="500" >SDL. On normal exit, engine::run returns true and</text>
+<text x="186" y="728" fill="#f5f2ff" font-size="15.5" font-weight="500" >main() returns EXIT_SUCCESS. If the engine catches a</text>
+<text x="186" y="752" fill="#f5f2ff" font-size="15.5" font-weight="500" >standard exception, it writes a diagnostic to standard</text>
+<text x="186" y="776" fill="#f5f2ff" font-size="15.5" font-weight="500" >error and returns false. The game then exits with</text>
+<text x="186" y="800" fill="#f5f2ff" font-size="15.5" font-weight="500" >EXIT_FAILURE.</text>
+</g>
+</svg>

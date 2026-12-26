@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="202" viewBox="0 0 720 202" role="img">
+<title>Release · cmake -S . -B build/release -G Ninja -DCMAKE_BUILD_TYPE=Release · cmake --build build/release --target city · ./build/release/city</title>
+<defs>
+ <linearGradient id="bg" x2="1" y2="0.5"><stop stop-color="#16152f"/><stop offset="1" stop-color="#252046"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#ffbd81"/><stop offset="1" stop-color="#c6a9ff"/></linearGradient>
+</defs>
+<rect width="720" height="202" rx="14" fill="url(#bg)"/>
+<path d="M14 2 H706" stroke="url(#edge)" stroke-width="3" stroke-linecap="round"/>
+<g font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif">
+<path transform="translate(22 15)" d="M3 6L11 14L3 22M14 22H25" fill="none" stroke="#ffbd81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="37" fill="#ffbd81" font-size="19" font-weight="850" font-style="italic">Release</text>
+<text x="695" y="36" fill="#ffbd81" font-size="14.5" font-weight="700" text-anchor="end">Commandes à copier  ↗</text>
+<text x="25" y="65" fill="#d0cfef" font-size="14.5" font-weight="500" >Depuis la racine du dépôt avec cmake, ninja et git dans le PATH.</text>
+<rect x="17" y="81" width="686" height="106" rx="9" fill="#0c0d23"/>
+<text x="32" y="109" fill="#ffbd81" font-size="15.5" font-weight="800" font-family="Menlo,Consolas,monospace">$</text>
+<text x="57" y="109" fill="#f5f2ff" font-size="14.5" font-weight="500" font-family="Menlo,Consolas,monospace">cmake -S . -B build/release -G Ninja -DCMAKE_BUILD_TYPE=Release</text>
+<text x="32" y="138" fill="#ffbd81" font-size="15.5" font-weight="800" font-family="Menlo,Consolas,monospace">$</text>
+<text x="57" y="138" fill="#f5f2ff" font-size="14.5" font-weight="500" font-family="Menlo,Consolas,monospace">cmake --build build/release --target city</text>
+<text x="32" y="167" fill="#ffbd81" font-size="15.5" font-weight="800" font-family="Menlo,Consolas,monospace">$</text>
+<text x="57" y="167" fill="#f5f2ff" font-size="14.5" font-weight="500" font-family="Menlo,Consolas,monospace">./build/release/city</text>
+</g>
+</svg>
