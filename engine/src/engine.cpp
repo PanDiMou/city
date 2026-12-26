@@ -1,6 +1,7 @@
 #include <engine/engine.hpp>
 
 #include "core/clock.hpp"
+#include "core/frame_pacer.hpp"
 #include "platform/window.hpp"
 #include "platform/sdl/sdl_context.hpp"
 
@@ -36,7 +37,8 @@ namespace engine {
                 {.width = engine_config.width, .height = engine_config.height}
             };
 
-            // La première mesure commence après la création de la fenêtre.
+            // Le temps de création de la fenêtre ne compte pas dans la première itération.
+            core::frame_pacer pacer {engine_config.target_frequency};
             core::clock clock {};
             bool running {true};
 
@@ -44,6 +46,11 @@ namespace engine {
                 [[maybe_unused]] const auto delta_time {clock.tick()};
 
                 running = process_events(window);
+
+                // En cas de fermeture, quitte la boucle sans attendre la prochaine échéance.
+                if (running) {
+                    pacer.wait();
+                }
             }
 
             return true;
