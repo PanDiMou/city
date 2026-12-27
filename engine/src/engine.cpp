@@ -14,6 +14,14 @@ namespace engine {
         /// Durée entre deux itérations, exprimée en secondes avec une partie fractionnaire.
         using delta_time = std::chrono::duration<double>;
 
+        /// Nombre de mises à jour de la simulation par seconde, en hertz.
+        constexpr int simulation_frequency {60};
+
+        /// Durée simulée à chaque mise à jour, soit 1/60 de seconde.
+        [[maybe_unused]] constexpr delta_time fixed_time_step {
+            std::chrono::seconds {1} / static_cast<double>(simulation_frequency)
+        };
+
         /// Traite les événements disponibles sans bloquer la boucle moteur.
         /// Renvoie true quand la file est vide, ou false dès qu’une fermeture est demandée.
         [[nodiscard]] bool process_events(const platform::window& window) {
