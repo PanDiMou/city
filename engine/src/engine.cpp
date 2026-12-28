@@ -18,7 +18,7 @@ namespace engine {
         constexpr int simulation_frequency {60};
 
         /// Durée simulée à chaque mise à jour, soit 1/60 de seconde.
-        [[maybe_unused]] constexpr delta_time fixed_time_step {
+        constexpr delta_time fixed_time_step {
             std::chrono::seconds {1} / static_cast<double>(simulation_frequency)
         };
 
@@ -37,8 +37,8 @@ namespace engine {
             }
         }
 
-        /// Met à jour la simulation selon le temps écoulé depuis la dernière mesure.
-        void update([[maybe_unused]] const delta_time elapsed_time) { }
+        /// Fait avancer la simulation d’un pas de temps fixe.
+        void update([[maybe_unused]] const delta_time time_step) { }
     }
 
     bool run(const engine_config& engine_config) {
@@ -74,7 +74,14 @@ namespace engine {
                     // Ajoute le temps écoulé depuis la précédente mesure.
                     accumulator += elapsed_time;
 
-                    update(elapsed_time);
+                    // Exécute une mise à jour par pas complet de temps accumulé.
+                    while (accumulator >= fixed_time_step) {
+                        update(fixed_time_step);
+
+                        // Conserve la fraction de pas restante pour le prochain tour de boucle.
+                        accumulator -= fixed_time_step;
+                    }
+
                     pacer.wait();
                 }
             }
