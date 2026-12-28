@@ -6,6 +6,7 @@
 #include "platform/sdl/sdl_context.hpp"
 
 #include <chrono>
+#include <cmath>
 #include <exception>
 #include <iostream>
 
@@ -21,6 +22,9 @@ namespace engine {
         constexpr delta_time fixed_time_step {
             std::chrono::seconds {1} / static_cast<double>(simulation_frequency)
         };
+
+        /// Limite le rattrapage après une pause prolongée du moteur.
+        constexpr int max_steps_per_iteration {8};
 
         /// Traite les événements disponibles sans bloquer la boucle moteur.
         /// Renvoie true quand la file est vide, ou false dès qu’une fermeture est demandée.
@@ -74,12 +78,23 @@ namespace engine {
                     // Ajoute le temps écoulé depuis la précédente mesure.
                     accumulator += elapsed_time;
 
-                    // Exécute une mise à jour par pas complet de temps accumulé.
-                    while (accumulator >= fixed_time_step) {
-                        update(fixed_time_step);
+                    // Le compteur repart de zéro à chaque itération du moteur.
+                    int steps {0};
 
-                        // Conserve la fraction de pas restante pour le prochain tour de boucle.
+                    // Simule les pas complets dans la limite du rattrapage autorisé.
+                    while (accumulator >= fixed_time_step && steps < max_steps_per_iteration) {
+                        update(fixed_time_step);
                         accumulator -= fixed_time_step;
+                        ++steps;
+                    }
+
+                    // Abandonne les pas complets encore en retard pour ne pas les reporter
+                    // sur les itérations suivantes.
+                    // Seule la fraction de pas est conservée.
+                    if (accumulator >= fixed_time_step) {
+                        accumulator = delta_time {
+                            std::fmod(accumulator.count(), fixed_time_step.count())
+                        };
                     }
 
                     pacer.wait();
