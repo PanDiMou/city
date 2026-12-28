@@ -60,6 +60,9 @@ namespace engine {
             core::clock clock {};
             bool running {true};
 
+            // Temps réel accumulé en attente de simulation.
+            delta_time accumulator {};
+
             while (running) {
                 // Le premier appel mesure le temps écoulé depuis la création de l’horloge.
                 const delta_time elapsed_time {clock.tick()};
@@ -68,6 +71,9 @@ namespace engine {
 
                 // En cas de fermeture, ignore la simulation et l’attente.
                 if (running) {
+                    // Ajoute le temps écoulé depuis la précédente mesure.
+                    accumulator += elapsed_time;
+
                     update(elapsed_time);
                     pacer.wait();
                 }
