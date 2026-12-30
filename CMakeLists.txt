@@ -49,6 +49,9 @@ add_library(engine STATIC
         # clock mesure le temps écoulé entre deux itérations.
         engine/src/core/clock.hpp
         engine/src/core/clock.cpp
+        # fixed_step calcule le nombre de mises à jour de la simulation.
+        engine/src/core/fixed_step.hpp
+        engine/src/core/fixed_step.cpp
         # frame_pacer régule la boucle à la fréquence demandée par le jeu.
         engine/src/core/frame_pacer.hpp
         engine/src/core/frame_pacer.cpp
