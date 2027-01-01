@@ -1,6 +1,6 @@
-<p align="right"><a href="README.md"><img src="docs/assets/headers/switch_fr.svg" alt="Français" width="122" height="30"></a></p>
+<p align="right"><a href="README.md" title="Français">FR</a> · <strong>EN</strong></p>
 
-<img src="docs/assets/city_banner.png" alt="City — From the streets to the source" width="100%">
+<img src="assets/city_banner.png" alt="City — From the streets to the source" width="100%">
 
 <p align="center">
   <strong>City</strong> is a city-building game in development.<br>
@@ -28,5 +28,5 @@ cmake --build build/release --target city
 ---
 
 <p align="center">
-  <a href="docs/guide.en.md">Development guide</a> · <a href="LICENSE">MIT license</a>
+  <a href="LICENSE">MIT license</a>
 </p>

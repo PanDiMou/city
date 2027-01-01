@@ -1,6 +1,6 @@
-<p align="right"><a href="README.en.md"><img src="docs/assets/headers/switch_en.svg" alt="English" width="122" height="30"></a></p>
+<p align="right"><strong>FR</strong> · <a href="README.en.md" title="English">EN</a></p>
 
-<img src="docs/assets/city_banner.png" alt="City — Du bitume au code source" width="100%">
+<img src="assets/city_banner.png" alt="City — Du bitume au code source" width="100%">
 
 <p align="center">
   <strong>City</strong> est un jeu de construction de villes en développement.<br>
@@ -28,5 +28,5 @@ cmake --build build/release --target city
 ---
 
 <p align="center">
-  <a href="docs/guide.fr.md">Guide de développement</a> · <a href="LICENSE">Licence MIT</a>
+  <a href="LICENSE">Licence MIT</a>
 </p>
