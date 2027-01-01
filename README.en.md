@@ -28,5 +28,5 @@ cmake --build build/release --target city
 ---
 
 <p align="center">
-  <a href="LICENSE">MIT license</a>
+  © 2027 PanDiMou · City is released under the <a href="LICENSE">MIT License</a>.
 </p>
